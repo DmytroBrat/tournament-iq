@@ -26,22 +26,30 @@
     },
     {
       "id": "ceremony",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "cefecc18-f023-4dab-93d9-45b385f128c7",
           "started_at": "2026-11-28T08:22:44.034Z",
-          "ended_at": null,
+          "ended_at": "2026-11-28T08:45:14.264Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "plan",
-      "status": "pending",
-      "attempts": [],
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "c7602ab6-a55e-4a18-8a84-33b1dcc62daf",
+          "started_at": "2026-11-28T08:45:14.325Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -171,8 +179,65 @@
       "reason": "user_input",
       "detail": "Awaiting commit",
       "started_at": "2026-11-28T08:25:46.738Z",
+      "ended_at": "2026-11-28T08:45:07.011Z",
+      "last_observed_at": "2026-11-28T08:45:07.011Z"
+    },
+    {
+      "id": "ecaafad7-1a7c-4eac-b6d1-8eb1dda9b8fa",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "cefecc18-f023-4dab-93d9-45b385f128c7",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-11-28T08:45:07.011Z",
+      "ended_at": "2026-11-28T08:45:14.264Z",
+      "last_observed_at": "2026-11-28T08:45:14.264Z"
+    },
+    {
+      "id": "caea8d09-e741-49da-a11e-f3c0651f745f",
+      "stage_id": "plan",
+      "stage_attempt_id": "c7602ab6-a55e-4a18-8a84-33b1dcc62daf",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-11-28T08:45:14.325Z",
+      "ended_at": "2026-11-28T08:53:29.754Z",
+      "last_observed_at": "2026-11-28T08:53:29.754Z"
+    },
+    {
+      "id": "63bc4fb0-fe50-49cb-8d46-f581cc2a6a09",
+      "stage_id": "plan",
+      "stage_attempt_id": "c7602ab6-a55e-4a18-8a84-33b1dcc62daf",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off and RF-001 decision",
+      "started_at": "2026-11-28T08:53:29.754Z",
+      "ended_at": "2026-11-28T09:33:02.503Z",
+      "last_observed_at": "2026-11-28T09:33:02.503Z"
+    },
+    {
+      "id": "3ce3f6e9-eaaf-49cd-8326-a1817547c088",
+      "stage_id": "plan",
+      "stage_attempt_id": "c7602ab6-a55e-4a18-8a84-33b1dcc62daf",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-11-28T09:33:02.503Z",
+      "ended_at": "2026-11-28T09:33:25.098Z",
+      "last_observed_at": "2026-11-28T09:33:25.098Z"
+    },
+    {
+      "id": "880d5452-d3e4-47c6-8b24-7e3cc8523a63",
+      "stage_id": "plan",
+      "stage_attempt_id": "c7602ab6-a55e-4a18-8a84-33b1dcc62daf",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting commit",
+      "started_at": "2026-11-28T09:33:25.098Z",
       "ended_at": null,
-      "last_observed_at": "2026-11-28T08:25:46.738Z"
+      "last_observed_at": "2026-11-28T09:33:25.098Z"
     }
   ],
   "checks": [
@@ -205,21 +270,36 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "d7aca9f1-33dd-4243-a93d-c24e10082205",
+      "stage_id": "plan",
+      "stage_attempt_id": "c7602ab6-a55e-4a18-8a84-33b1dcc62daf",
+      "step": null,
+      "name": "Plan sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-11-28T09:33:02.574Z",
+      "ended_at": "2026-11-28T09:33:02.574Z",
+      "result": "passed",
+      "evidence_ref": "Developer approved the plan including RF-001 resolution: approve",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-11-28T08:25:46.738Z",
+    "as_of": "2026-11-28T09:33:25.098Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 198.587,
-    "observed_wait_seconds": 208.321,
+    "observed_work_seconds": 723.864,
+    "observed_wait_seconds": 3741.343,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 0.11800000000002342,
+    "unclassified_seconds": 0.17900000000054206,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 65.584,
+    "approval_wait_seconds": 2438.3329999999996,
     "failed_checks": 0,
     "first_pass_verification_rate": null,
     "human_reported_seconds": null,
@@ -228,15 +308,15 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-11-28T08:25:46.677Z",
+    "as_of": "2026-11-28T09:33:25.034Z",
     "source": "2-report.md",
-    "source_sha256": "d60d34bcebf6b96dc4451ccbfc6149e33523b3320d1255da032d7d3769ad7630",
+    "source_sha256": "102e284b6efa048c7018fd2223de59613b5aaff15ac36526a1a329453b4f9c12",
     "findings": {
-      "total": 0,
+      "total": 6,
       "by_kind": {
-        "deviation": 0,
+        "deviation": 1,
         "bug": 0,
-        "design": 0,
+        "design": 5,
         "improve": 0,
         "security": 0,
         "performance": 0,
@@ -244,26 +324,26 @@
       },
       "by_severity": {
         "critical": 0,
-        "high": 0,
-        "medium": 0,
+        "high": 2,
+        "medium": 4,
         "low": 0,
         "info": 0
       },
       "by_classification": {
-        "introduced": 0,
+        "introduced": 5,
         "pre-existing": 0,
-        "ruled-out": 0,
+        "ruled-out": 1,
         "advisory": 0
       },
       "by_resolution": {
         "open": 0,
-        "fixed": 0,
-        "accepted": 0,
+        "fixed": 4,
+        "accepted": 2,
         "tech-debt": 0,
         "doc-updated": 0
       },
       "deviations_by_type": {
-        "contradiction": 0,
+        "contradiction": 1,
         "extension": 0,
         "omission": 0
       },
