@@ -16,9 +16,9 @@ updated: { by: process:dev-document, at: 2026-11-29T11:52:36Z }
 | Branch | `feat/tq-001-constraint-round-robin-scheduling` |
 | PR | — |
 | Author | `dmytro.bratiushchenko-ext` |
-| Status | 🔄 In Progress |
-| Phase | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
-| Handoff | Documentation approved. Completion starts after the documentation commits are verified. |
+| Status | ✅ Complete |
+| Phase | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
+| Handoff | Completion approved. Archive commit and PR handoff ready. |
 
 ## Progress
 
@@ -44,7 +44,7 @@ TournamentIQ now generates and independently validates deterministic round-robin
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 26h 40m 43s · Wait: 4h 0m 24s · Unclassified: 1h 23m 42s
+Observed work: 26h 42m 23s · Wait: 4h 13m 42s · Unclassified: 1h 23m 41s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -53,8 +53,8 @@ Observed work: 26h 40m 43s · Wait: 4h 0m 24s · Unclassified: 1h 23m 42s
 | plan | 2026-11-28T08:45:14.325Z | 2026-11-28T09:34:08.109Z | 48m 54s | 8m 45s | 40m 9s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | implement | 2026-11-28T09:34:08.179Z | 2026-11-29T11:03:14.947Z | 25h 29m 7s | 23h 58m 9s | 7m 17s | unavailable | unavailable | from_tracking_start | 1 | 11 | ⚠️ failed check |
 | test | 2026-11-29T11:03:15.016Z | 2026-11-29T11:23:30.659Z | 20m 16s | 17m 59s | 2m 16s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| document | 2026-11-29T11:23:30.732Z | unavailable | unavailable | 2h 12m 24s | 2h 47m 53s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| document | 2026-11-29T11:23:30.732Z | 2026-11-29T16:30:56.578Z | 5h 7m 26s | 2h 12m 26s | 2h 55m 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| completion | 2026-11-29T16:30:56.641Z | 2026-11-29T16:38:45.859Z | 7m 49s | 1m 39s | 6m 11s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 
 Quality (recorded inventory): findings 49 · open 0 · PR findings 6 · critical 0 · debt 0 · tests written 114 · latest failed cases 0 · failed test runs 11. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
@@ -64,7 +64,7 @@ Quality (recorded inventory): findings 49 · open 0 · PR findings 6 · critical
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 26h 40m 43s · Wait: 4h 0m 24s · Unclassified: 1h 23m 42s
+Observed work: 26h 42m 23s · Wait: 4h 13m 42s · Unclassified: 1h 23m 41s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -247,4 +247,14 @@ Independent consistency review cleared the documentation after correcting two so
 
 | Date | Phase | Human time | AI tokens | Notes |
 | --- | --- | --- | --- | --- |
+
+## Completion
+
+| Field | Value |
+| --- | --- |
+| Archived on | 2026-11-29 |
+| Archive | `docs/Stories/archive/[TQ-001] Constraint-Based Round-Robin Schedule Generation/` |
+| PR title | `feat(scheduling): add round-robin schedule generation` |
+| Local follow-up | None |
+| Developer actions | Commit the archive, push the feature branch, and open the PR. |
 
