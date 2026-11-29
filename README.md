@@ -58,7 +58,7 @@ Tournament, team, and field creation take a JSON object with a `name` of up to 1
 | POST | `/api/tournaments/{tournamentId}/schedule/preview` | Generate a proposal for an empty match schedule |
 | POST | `/api/tournaments/{tournamentId}/schedule` | Validate and save the proposal |
 
-The API checks that teams differ, that the selected teams and field belong to the tournament, and that the end follows the start. Error responses use `application/problem+json` with a machine-readable `code` and an `errors` array of field messages where applicable.
+For manual match creation, the API checks that the teams differ, the selected teams and football field belong to the tournament, and the end follows the start. An overlapping match for either team returns `400 VALIDATION_FAILED` on `startsAt`, including overlaps across football fields. Matches can touch at their endpoints. Error responses use `application/problem+json` with a machine-readable `code` and field errors where applicable. [Manual Scheduling](<docs/System Architecture (LLD)/API/Manual Scheduling.md>)
 
 ## Structure and tests
 

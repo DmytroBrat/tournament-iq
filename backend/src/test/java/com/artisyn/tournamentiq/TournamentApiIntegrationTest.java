@@ -16,6 +16,7 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.util.Map;
+import java.util.List;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -88,6 +89,42 @@ class TournamentApiIntegrationTest {
                 .andExpect(jsonPath("$[1].id").value(later))
                 .andExpect(jsonPath("$[1].homeTeam.name").value("Academy City"))
                 .andExpect(jsonPath("$[1].field.name").value("Old Park"));
+    }
+
+    @Test
+    void rejectsOverlappingMatchesForEitherTeamInEitherRoleAndAllowsAdjacentMatches() throws Exception {
+        String tournament = TOURNAMENTS + "/" + register(TOURNAMENTS, "Overlap Cup");
+        String first = register(tournament + "/teams", "Alpha");
+        String second = register(tournament + "/teams", "Bravo");
+        String third = register(tournament + "/teams", "Charlie");
+        String fourth = register(tournament + "/teams", "Delta");
+        String field = register(tournament + "/fields", "Main Pitch");
+        String otherField = register(tournament + "/fields", "Second Pitch");
+
+        submit(tournament + "/matches", match(first, second, field,
+                "2026-12-01T09:00:00Z", "2026-12-01T10:00:00Z")).andExpect(status().isCreated());
+
+        for (Map<String, String> overlapping : List.of(
+                match(first, third, otherField, "2026-12-01T09:30:00Z", "2026-12-01T10:30:00Z"),
+                match(third, first, otherField, "2026-12-01T08:30:00Z", "2026-12-01T09:30:00Z"),
+                match(second, third, otherField, "2026-12-01T12:15:00+03:00", "2026-12-01T12:45:00+03:00"),
+                match(third, second, otherField, "2026-12-01T08:30:00Z", "2026-12-01T10:30:00Z"),
+                match(second, first, otherField, "2026-12-01T09:00:00Z", "2026-12-01T10:00:00Z"))) {
+            expectFieldError(submit(tournament + "/matches", overlapping), "startsAt");
+        }
+        mvc.perform(get(tournament + "/schedule"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1));
+
+        submit(tournament + "/matches", match(third, fourth, otherField,
+                "2026-12-01T09:00:00Z", "2026-12-01T10:00:00Z")).andExpect(status().isCreated());
+        submit(tournament + "/matches", match(first, third, field,
+                "2026-12-01T08:00:00Z", "2026-12-01T09:00:00Z")).andExpect(status().isCreated());
+        submit(tournament + "/matches", match(fourth, second, field,
+                "2026-12-01T10:00:00Z", "2026-12-01T11:00:00Z")).andExpect(status().isCreated());
+        mvc.perform(get(tournament + "/schedule"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(4));
     }
 
     @Test

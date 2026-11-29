@@ -115,6 +115,27 @@ class ScheduleConcurrencyIntegrationTest {
     }
 
     @Test
+    void simultaneousManualMatchesSharingATeamCommitOnlyOnce() throws Exception {
+        Setup setup = setup();
+        byte[] first = manual(setup);
+        var second = (com.fasterxml.jackson.databind.node.ObjectNode) json.readTree(first);
+        second.put("homeTeamId", setup.teamIds().get(2));
+        second.put("awayTeamId", setup.teamIds().get(0));
+        byte[] competing = json.writeValueAsBytes(second);
+
+        List<MvcResult> results = orderedRace(setup,
+                () -> postJson(setup.base() + "/matches", first),
+                () -> postJson(setup.base() + "/matches", competing));
+
+        assertThat(results).extracting(this::responseStatus).containsExactly(201, 400);
+        JsonNode problem = json.readTree(results.getLast().getResponse().getContentAsByteArray());
+        assertThat(problem.path("code").asText()).isEqualTo("VALIDATION_FAILED");
+        assertThat(problem.path("errors").path(0).path("field").asText()).isEqualTo("startsAt");
+        assertThat(scheduleSize(setup.base())).isEqualTo(1);
+        assertPersistedMatches(setup, results);
+    }
+
+    @Test
     void twoGeneratedSavesProduceOneCompleteWinnerAndOneConflict() throws Exception {
         Setup setup = setup();
         byte[] proposal = preview(setup);
