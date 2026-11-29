@@ -16,23 +16,23 @@ updated: { by: process:dev-context, at: 2026-11-28T08:18:30Z }
 | PR | — |
 | Author | `dmytro.bratiushchenko-ext` |
 | Status | 🔄 In Progress |
-| Phase | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
-| Handoff | Implement approved. Test starts after the implementation commits are verified. |
+| Phase | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document 🔄 · 🏁 Completion ⏳ |
+| Handoff | Test approved. Documentation starts after the review fixes and test evidence are committed. |
 
 ## Progress
 
 | # | Step | Status | Notes | Test | Docs |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Tests: executable scheduling contracts | ✅ Done | JUnit/Testcontainers and dependency-free Node contracts established tests-first. |  |  |
-| 2 | Calibration: bounded policy and benchmark record | ✅ Done | Frozen execution and lock limits verified by corrected reference CSP and PostgreSQL probe. |  |  |
-| 3 | API domain: normalization, fixtures, candidates, and capacity | ✅ Done | Pure deterministic finite-domain model with unsigned UUID order and named-zone validation. |  |  |
-| 4 | API domain: deterministic bounded CSP placement | ✅ Done | Canonical MRV backtracking reproduces frozen outcomes and attempt counts. |  |  |
-| 5 | API domain: independent validation and failure model | ✅ Done | Complete canonical validator independently rebuilds fixtures and resource timelines. |  |  |
-| 6 | API application: side-effect-free preview | ✅ Done | Read-only snapshot flow rejects existing schedules and independently validates generation. |  |  |
-| 7 | API boundary: preview REST and Problem Details | ✅ Done | Preview-only REST contract with sparse violations and sanitized stable errors. |  |  |
-| 8 | API persistence: atomic save and tournament-first locking | ✅ Done | Six writer orderings, calibrated timeout, deadlock, rollback and 66-match save verified on PostgreSQL. |  |  |
-| 9 | Web boundary: typed preview/save client and errors | ✅ Done | Typed requests, ordered problem data and five passing state contracts. |  |  |
-| 10 | Web application: configure, preview, and explicit save | ✅ Done | Compose browser flow covered preview, edit invalidation, conflict recovery, explicit save and mobile width. |  |  |
+| 1 | Tests: executable scheduling contracts | ✅ Done | JUnit/Testcontainers and dependency-free Node contracts established tests-first. | ✅ Java and Node contract suites |  |
+| 2 | Calibration: bounded policy and benchmark record | ✅ Done | Frozen execution and lock limits verified by corrected reference CSP and PostgreSQL probe. | ✅ Production replay and lock timeout |  |
+| 3 | API domain: normalization, fixtures, candidates, and capacity | ✅ Done | Pure deterministic finite-domain model with unsigned UUID order and named-zone validation. | ✅ Fixture, configuration and capacity suites |  |
+| 4 | API domain: deterministic bounded CSP placement | ✅ Done | Canonical MRV backtracking reproduces frozen outcomes and attempt counts. | ✅ Replay, end-to-start constraints and stop classification |  |
+| 5 | API domain: independent validation and failure model | ✅ Done | Complete canonical validator independently rebuilds fixtures and resource timelines. | ✅ 13 violations, permutations and precision |  |
+| 6 | API application: side-effect-free preview | ✅ Done | Read-only snapshot flow rejects existing schedules and independently validates generation. | ✅ Preview service and no-write checks |  |
+| 7 | API boundary: preview REST and Problem Details | ✅ Done | Preview-only REST contract with sparse violations and sanitized stable errors. | ✅ MockMvc and PostgreSQL API contracts |  |
+| 8 | API persistence: atomic save and tournament-first locking | ✅ Done | Six writer orderings, calibrated timeout, deadlock, rollback and 66-match save verified on PostgreSQL. | ✅ Nine PostgreSQL concurrency cases and atomic save |  |
+| 9 | Web boundary: typed preview/save client and errors | ✅ Done | Typed requests, ordered problem data and five passing state contracts. | ✅ Five Node state cases and typecheck |  |
+| 10 | Web application: configure, preview, and explicit save | ✅ Done | Compose browser flow covered preview, edit invalidation, conflict recovery, explicit save and mobile width. | ✅ Chrome on Compose |  |
 
 ## Delivery Summary
 
@@ -43,19 +43,19 @@ TournamentIQ now generates and independently validates deterministic round-robin
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 24h 10m 7s · Wait: 1h 8m 29s · Unclassified: 1h 23m 53s
+Observed work: 24h 28m 18s · Wait: 1h 11m 16s · Unclassified: 1h 23m 41s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | context | 2026-11-28T08:18:59.771Z | 2026-11-28T08:22:43.975Z | 3m 44s | 2m 39s | 1m 6s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | ceremony | 2026-11-28T08:22:44.034Z | 2026-11-28T08:45:14.264Z | 22m 30s | 47s | 21m 43s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | plan | 2026-11-28T08:45:14.325Z | 2026-11-28T09:34:08.109Z | 48m 54s | 8m 45s | 40m 9s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| implement | 2026-11-28T09:34:08.179Z | unavailable | unavailable | 23h 57m 57s | 5m 32s | unavailable | unavailable | from_tracking_start | 1 | 11 | ⚠️ failed check |
-| test | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| implement | 2026-11-28T09:34:08.179Z | 2026-11-29T11:03:14.947Z | 25h 29m 7s | 23h 58m 9s | 7m 17s | unavailable | unavailable | from_tracking_start | 1 | 11 | ⚠️ failed check |
+| test | 2026-11-29T11:03:15.016Z | unavailable | unavailable | 17m 59s | 1m 1s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 
-Quality (recorded inventory): findings 37 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 11. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 43 · open 0 · PR findings 6 · critical 0 · debt 0 · tests written 114 · latest failed cases 0 · failed test runs 11. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -63,7 +63,7 @@ Quality (recorded inventory): findings 37 · open 0 · PR findings 0 · critical
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 24h 10m 7s · Wait: 1h 8m 29s · Unclassified: 1h 23m 53s
+Observed work: 24h 28m 18s · Wait: 1h 11m 16s · Unclassified: 1h 23m 41s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -120,6 +120,12 @@ Observed work: 24h 10m 7s · Wait: 1h 8m 29s · Unclassified: 1h 23m 53s
 | RF-035 | implement | implementation-review | improve | — | medium | introduced | Conflict recovery hid the reason and could show inaccurate registration feedback. | Step 10 satellite review. | fixed | — | The UI retains reason-specific recovery feedback through reload and retry. |
 | RF-036 | implement | implementation-review | bug | — | medium | introduced | A request from an old tournament could update UI feedback after navigation. | Step 10 satellite review. | fixed | — | Async completions and reloads are scoped to the mounted tournament. |
 | RF-037 | implement | implementation-review | improve | — | medium | introduced | Heading hierarchy and field error associations were incomplete, and violations lacked resource context. | Step 10 satellite review. | fixed | — | Corrected heading levels, connected errors to controls, and displayed available resource and time references. |
+| RF-038 | test | pr-review | bug | — | high | introduced | Malformed scheduling request bodies bypass the scheduling invalid-configuration contract. | Component review of ApiErrors and AC-5/AC-14. | fixed | — | Malformed and missing-body MVC cases pass with deterministic scheduling field errors. |
+| RF-039 | test | pr-review | bug | — | medium | introduced | Positive sub-millisecond lock settings truncate to zero, disabling PostgreSQL lock timeout. | Component review of TournamentLockProperties and AC-13/AC-18. | fixed | — | Startup rejects fractional or out-of-range PostgreSQL milliseconds. Both measured lock probes pass. |
+| RF-040 | test | pr-review | bug | — | medium | introduced | Jackson can coerce fractional scheduling minutes before validation. | Component review of ConfigurationRequest and AC-5. | fixed | — | The request reader rejects fractional duration and rest. MVC cases pass. |
+| RF-041 | test | pr-review | bug | — | medium | introduced | Unexpected preview failures return the baseline internal error code. | Component review of ApiErrors and AC-14. | fixed | — | An injected preview failure returns sanitized INTERNAL_FAILURE. MVC case passes. |
+| RF-042 | test | pr-review | bug | — | high | introduced | A deadline reached while scanning an MRV domain could be classified as an infeasibility proof. | Architecture review of ConstraintScheduleGenerator and AC-7. | fixed | — | Candidate scans poll the safety signal and stop before counting a candidate attempt. Generator tests pass. |
+| RF-043 | test | pr-review | improve | — | medium | introduced | PostgreSQL persistence lacked a sub-microsecond round-trip test. | Architecture review of persistence and AC-8/AC-11. | fixed | — | A sub-microsecond proposal is saved, reloaded at microsecond precision and independently validated. PostgreSQL integration passes. |
 
 ## Implementation Notes
 
@@ -172,6 +178,38 @@ Connected the generator to eligible workspaces. The UI invalidates edited previe
 
 | Project | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| API | ✅ | ✅ | — | — | 109 | 116 | 0 | 0 | Full Java 21 Maven suite with PostgreSQL 17 Testcontainers. Counts include parameterized cases. |
+| Web | ✅ | ✅ | ✅ | — | 5 | 5 | 0 | 0 | Clean npm install, Node state tests and TypeScript/Vite production build. |
+
+## Test Review
+
+The Web specialist found no issues. The registrations and manual scheduling review found four API issues, and the architecture audit found two issues in search deadline handling and persistence evidence. All six findings are fixed and cleared by the applicable reviewers. [Architecture notes](architecture-notes.md)
+
+## Acceptance Criteria
+
+All 19 criteria passed. The orchestrator ran the automated checks and browser flow.
+
+| Criterion | Result | Evidence |
+| --- | --- | --- |
+| AC-1 | ✅ | RoundRobinFixturesTest checks every team count from 2 through 12, unique pairs and hidden byes. |
+| AC-2 | ✅ | ConstraintScheduleGeneratorTest compares the canonical proposal serialized twice under the same input. |
+| AC-3 | ✅ | ConstraintScheduleGeneratorTest checks playing windows, field gaps and minimum end-to-start rest. |
+| AC-4 | ✅ | ScheduleValidatorTest checks adversarial insertion order, predecessor and successor conflicts and canonical reports. |
+| AC-5 | ✅ | SchedulingConfigurationTest, RoundRobinFixturesTest, generator caps and MockMvc cover invalid inputs before search. |
+| AC-6 | ✅ | ScheduleCapacityTest checks the summed necessary bound, and the API returns the dedicated insufficient capacity outcome. |
+| AC-7 | ✅ | ConstraintScheduleGeneratorTest distinguishes full search, deterministic limits and safety interruption during MRV scans. |
+| AC-8 | ✅ | ScheduleValidatorTest covers 13 violation codes, byte-equivalent permutations and 66 matches. PostgreSQL precision round trip independently revalidates. |
+| AC-9 | ✅ | Preview integration checks canonical team/configuration response, ID-free proposals, valid report and zero rows. |
+| AC-10 | ✅ | GeneratedScheduleApiIntegrationTest and preview service integration reject an existing schedule with MATCH_SCHEDULE_EXISTS. |
+| AC-11 | ✅ | GeneratedScheduleApiIntegrationTest verifies atomic success, chronological persisted IDs and the 66-row maximum. |
+| AC-12 | ✅ | GeneratedScheduleApiIntegrationTest verifies altered/stale submissions, flush failure and deferred commit rollback. |
+| AC-13 | ✅ | ScheduleConcurrencyIntegrationTest verifies generated-save contention, each manual/registration order, timeout and deadlock under PostgreSQL. RF-001 covers compatible writes. |
+| AC-14 | ✅ | MockMvc and PostgreSQL verify scheduling 400, 409, 422 and 500 codes, sparse ordered violations and sanitized details. |
+| AC-15 | ✅ | Node state tests and Chrome on Compose verify input editing, repeated violations, real stale-state conflict, blocked failed reload, retry and explicit save. |
+| AC-16 | ✅ | All seven baseline unit/integration cases remain green, including registration and manual scheduling. |
+| AC-17 | ✅ | Git diff confirms unchanged Maven dependencies, lockfile, Flyway migrations and Compose. The package manifest adds only a test command. |
+| AC-18 | ✅ | Versioned calibration record and production replay cover all limits, counts and the pass threshold. Production lock timing also passed. |
+| AC-19 | ✅ | Full Java 21 tests, clean npm build and healthy Compose services passed real Chrome preview/save and persisted retrieval. |
 
 ## Documentation
 
