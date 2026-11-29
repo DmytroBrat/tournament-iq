@@ -13,6 +13,11 @@ import com.artisyn.tournamentiq.schedule.domain.ScheduleStateConflictException;
 import com.artisyn.tournamentiq.schedule.domain.ValidationReport;
 import com.artisyn.tournamentiq.shared.application.ResourceNotFoundException;
 import com.artisyn.tournamentiq.tournament.application.TournamentLockService;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.JsonToken;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
@@ -31,6 +36,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.Instant;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
@@ -86,12 +92,22 @@ public class GeneratedScheduleController {
             @NotNull LocalTime dailyEnd,
             @NotBlank String zoneId,
             @NotEmpty List<@NotNull UUID> fieldIds,
-            @NotNull @Positive Integer matchDurationMinutes,
-            @NotNull @PositiveOrZero Integer minimumRestMinutes
+            @NotNull @Positive @JsonDeserialize(using = WholeMinutes.class) Integer matchDurationMinutes,
+            @NotNull @PositiveOrZero @JsonDeserialize(using = WholeMinutes.class) Integer minimumRestMinutes
     ) {
         ScheduleConfiguration toDomain() {
             return new ScheduleConfiguration(startDate, endDate, dailyStart, dailyEnd, zoneId,
                     fieldIds, matchDurationMinutes, minimumRestMinutes);
+        }
+    }
+
+    static final class WholeMinutes extends JsonDeserializer<Integer> {
+        @Override
+        public Integer deserialize(JsonParser parser, DeserializationContext context) throws IOException {
+            if (!parser.hasToken(JsonToken.VALUE_NUMBER_INT)) {
+                return context.reportInputMismatch(Integer.class, "Scheduling minutes must be an integer.");
+            }
+            return parser.getIntValue();
         }
     }
 

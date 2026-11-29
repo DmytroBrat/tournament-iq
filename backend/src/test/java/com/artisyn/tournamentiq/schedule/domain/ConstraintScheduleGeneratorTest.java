@@ -90,6 +90,16 @@ class ConstraintScheduleGeneratorTest {
     }
 
     @Test
+    void safetyStopDuringDomainScanPreventsCandidateAttempts() {
+        var checks = new java.util.concurrent.atomic.AtomicInteger();
+        GenerationResult result = new ConstraintScheduleGenerator(policy(), () -> checks.incrementAndGet() >= 3)
+                .generate(teams(4), normalized(List.of(FIELD_A, FIELD_B)));
+
+        assertThat(result.outcome()).isEqualTo(ScheduleOutcome.INTERNAL_FAILURE);
+        assertThat(result.attempts()).isZero();
+    }
+
+    @Test
     void candidateCapFailsBeforeAnySearchAttempt() {
         ScheduleExecutionPolicy capped = policy().withMaxCandidateCount(1);
 

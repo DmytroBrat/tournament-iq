@@ -56,6 +56,7 @@ public final class ConstraintScheduleGenerator {
             if (state.assignments[fixtureIndex] != null) continue;
             List<ScheduleCandidate> remaining = remainingDomain(
                     fixtures.get(fixtureIndex), candidates, fixtures, configuration, state);
+            if (remaining == null || safetyStop.getAsBoolean()) return SearchOutcome.INTERNAL_FAILURE;
             if (remaining.isEmpty()) return SearchOutcome.PROVEN_INFEASIBLE;
             if (selected < 0 || remaining.size() < selectedDomain.size()) {
                 selected = fixtureIndex;
@@ -76,7 +77,7 @@ public final class ConstraintScheduleGenerator {
                 return outcome;
             }
         }
-        return SearchOutcome.PROVEN_INFEASIBLE;
+        return safetyStop.getAsBoolean() ? SearchOutcome.INTERNAL_FAILURE : SearchOutcome.PROVEN_INFEASIBLE;
     }
 
     private List<ScheduleCandidate> remainingDomain(Fixture fixture,
@@ -85,7 +86,9 @@ public final class ConstraintScheduleGenerator {
                                                     NormalizedScheduleConfiguration configuration,
                                                     SearchState state) {
         List<ScheduleCandidate> remaining = new ArrayList<>();
-        for (ScheduleCandidate candidate : candidates) {
+        for (int index = 0; index < candidates.size(); index++) {
+            if ((index & 255) == 0 && safetyStop.getAsBoolean()) return null;
+            ScheduleCandidate candidate = candidates.get(index);
             if (allowed(fixture, candidate, fixtures, configuration, state)) remaining.add(candidate);
         }
         return remaining;

@@ -12,8 +12,10 @@ public record TournamentLockProperties(@NotNull Duration waitTimeout) {
     public static final Duration CALIBRATED_WAIT_TIMEOUT = Duration.ofSeconds(2);
 
     public TournamentLockProperties {
-        if (waitTimeout == null || waitTimeout.isZero() || waitTimeout.isNegative()) {
-            throw new IllegalArgumentException("Tournament lock wait timeout must be positive.");
+        if (waitTimeout == null || waitTimeout.compareTo(Duration.ofMillis(1)) < 0
+                || waitTimeout.compareTo(Duration.ofMillis(Integer.MAX_VALUE)) > 0
+                || waitTimeout.getNano() % 1_000_000 != 0) {
+            throw new IllegalArgumentException("Tournament lock wait timeout must be a positive whole number of PostgreSQL milliseconds.");
         }
     }
 }

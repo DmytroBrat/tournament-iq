@@ -8,6 +8,7 @@ import com.artisyn.tournamentiq.schedule.domain.ValidationViolation;
 import com.artisyn.tournamentiq.schedule.api.GeneratedScheduleController;
 import com.artisyn.tournamentiq.shared.application.ResourceNotFoundException;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.JsonMappingException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
@@ -17,6 +18,8 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.method.HandlerMethod;
+import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
@@ -25,6 +28,7 @@ import org.springframework.web.servlet.HandlerMapping;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import java.util.List;
+import java.util.Comparator;
 import java.util.Map;
 import java.util.UUID;
 import java.time.Instant;
@@ -91,6 +95,10 @@ class ApiErrors extends ResponseEntityExceptionHandler {
         List<FieldViolation> violations = exception.getBindingResult().getFieldErrors().stream()
                 .map(error -> new FieldViolation(error.getField(), error.getDefaultMessage()))
                 .toList();
+        if (scheduling) {
+            violations = violations.stream().sorted(Comparator.comparing(FieldViolation::field)
+                    .thenComparing(FieldViolation::message)).toList();
+        }
         problem.setProperty("errors", violations);
         return handleExceptionInternal(exception, problem, headers, status, request);
     }
@@ -99,6 +107,17 @@ class ApiErrors extends ResponseEntityExceptionHandler {
     protected ResponseEntity<Object> handleHttpMessageNotReadable(
             HttpMessageNotReadableException exception, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "INVALID_REQUEST", "The request body is missing or invalid.");
+        if (isScheduling(request)) {
+            String field = "configuration";
+            if (exception.getCause() instanceof JsonMappingException mapping) {
+                String path = mapping.getPath().stream().map(JsonMappingException.Reference::getFieldName)
+                        .filter(java.util.Objects::nonNull).collect(java.util.stream.Collectors.joining("."));
+                if (!path.isEmpty()) field = path;
+            }
+            problem = problem(HttpStatus.BAD_REQUEST, ScheduleOutcome.INVALID_CONFIGURATION.name(),
+                    "The scheduling request body is missing or invalid.");
+            problem.setProperty("errors", List.of(new FieldViolation(field, "Provide a valid value.")));
+        }
         return handleExceptionInternal(exception, problem, headers, status, request);
     }
 
@@ -113,9 +132,20 @@ class ApiErrors extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler(Exception.class)
-    ProblemDetail unexpected(Exception exception) {
+    ProblemDetail unexpected(Exception exception, ServletWebRequest request) {
         log.error("Unexpected REST failure", exception);
+        if (isScheduling(request)) {
+            return scheduleFailure(ScheduleFailureException.of(ScheduleOutcome.INTERNAL_FAILURE,
+                    "Unexpected scheduling failure."), request);
+        }
         return problem(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_ERROR", "An unexpected error occurred.");
+    }
+
+    private boolean isScheduling(WebRequest request) {
+        Object handler = request.getAttribute(HandlerMapping.BEST_MATCHING_HANDLER_ATTRIBUTE,
+                RequestAttributes.SCOPE_REQUEST);
+        return handler instanceof HandlerMethod method
+                && GeneratedScheduleController.class.isAssignableFrom(method.getBeanType());
     }
 
     private ProblemDetail problem(HttpStatus status, String code, String detail) {

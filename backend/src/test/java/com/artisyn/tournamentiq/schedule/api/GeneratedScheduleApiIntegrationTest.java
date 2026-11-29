@@ -1,6 +1,10 @@
 package com.artisyn.tournamentiq.schedule.api;
 
 import com.artisyn.tournamentiq.match.persistence.MatchRepository;
+import com.artisyn.tournamentiq.schedule.domain.ProposedMatch;
+import com.artisyn.tournamentiq.schedule.domain.ScheduleConfiguration;
+import com.artisyn.tournamentiq.schedule.domain.ScheduleExecutionPolicy;
+import com.artisyn.tournamentiq.schedule.domain.ScheduleValidator;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -22,6 +26,12 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
+import java.util.Set;
+import java.util.UUID;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -156,6 +166,44 @@ class GeneratedScheduleApiIntegrationTest {
                 .andExpect(jsonPath("$.code").value("SCHEDULE_STATE_CONFLICT"))
                 .andExpect(jsonPath("$.reason").value("MATCH_SCHEDULE_EXISTS"));
         assertScheduleSize(setup.path(), 1);
+    }
+
+    @Test
+    void normalizesSubMicrosecondProposalAndValidatesTheReloadedRows() throws Exception {
+        TournamentSetup setup = emptyTournament();
+        JsonNode proposal = preview(setup);
+        List<Instant> expectedStarts = new ArrayList<>();
+        for (JsonNode match : proposal.path("matches")) {
+            var mutable = (com.fasterxml.jackson.databind.node.ObjectNode) match;
+            for (String endpoint : List.of("startsAt", "endsAt")) {
+                Instant shifted = Instant.parse(match.path(endpoint).asText()).plusNanos(123_456_789);
+                mutable.put(endpoint, shifted.toString());
+                if (endpoint.equals("startsAt")) expectedStarts.add(shifted.truncatedTo(ChronoUnit.MICROS));
+            }
+        }
+        mvc.perform(post(setup.path() + "/schedule").contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsBytes(proposal)))
+                .andExpect(status().isCreated());
+        byte[] payload = mvc.perform(get(setup.path() + "/schedule")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsByteArray();
+        List<ProposedMatch> reloaded = new ArrayList<>();
+        for (JsonNode match : json.readTree(payload)) {
+            Instant start = Instant.parse(match.path("startsAt").asText());
+            Instant end = Instant.parse(match.path("endsAt").asText());
+            assertThat(start.getNano()).isEqualTo(123_456_000);
+            assertThat(end.getNano()).isEqualTo(123_456_000);
+            reloaded.add(new ProposedMatch(UUID.fromString(match.path("homeTeam").path("id").asText()),
+                    UUID.fromString(match.path("awayTeam").path("id").asText()),
+                    UUID.fromString(match.path("field").path("id").asText()), start, end));
+        }
+        assertThat(reloaded).extracting(ProposedMatch::startsAt).containsExactlyElementsOf(expectedStarts);
+        UUID field = UUID.fromString(setup.fieldId());
+        LocalDate day = LocalDate.parse("2026-06-01");
+        var normalized = new ScheduleConfiguration(day, day, LocalTime.of(9, 0), LocalTime.of(18, 0),
+                "UTC", List.of(field), 60, 30).normalize(Set.of(field), ScheduleExecutionPolicy.CALIBRATED);
+        var validation = new ScheduleValidator().validate(normalized,
+                Set.copyOf(setup.teamIds().stream().map(UUID::fromString).toList()), Set.of(field), reloaded);
+        assertThat(validation.valid()).isTrue();
     }
 
     @Test

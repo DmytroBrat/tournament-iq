@@ -9,6 +9,7 @@ import com.artisyn.tournamentiq.schedule.domain.ViolationCode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.http.MediaType;
@@ -109,5 +110,38 @@ class ScheduleFailureApiContractTest {
                 "dailyStart", "09:00", "dailyEnd", "18:00", "zoneId", "UTC",
                 "fieldIds", List.of("30000000-0000-4000-8000-000000000001"),
                 "matchDurationMinutes", 60, "minimumRestMinutes", 30);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"startDate,invalid-date", "fieldIds,invalid-uuid", "minimumRestMinutes,1.5", "matchDurationMinutes,60.5"})
+    void rejectsMalformedConfigurationWithItsField(String field, String rawValue) throws Exception {
+        Map<String, Object> request = new java.util.LinkedHashMap<>(configuration());
+        request.put(field, field.equals("fieldIds") ? List.of(rawValue)
+                : field.endsWith("Minutes") ? Double.valueOf(rawValue) : rawValue);
+
+        mvc.perform(post("/api/tournaments/{id}/schedule/preview", TOURNAMENT)
+                        .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(request)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("INVALID_CONFIGURATION"))
+                .andExpect(jsonPath("$.errors[0].field").value(field));
+    }
+
+    @org.junit.jupiter.api.Test
+    void missingBodyUsesSchedulingProblemDetails() throws Exception {
+        mvc.perform(post("/api/tournaments/{id}/schedule/preview", TOURNAMENT)
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("INVALID_CONFIGURATION"))
+                .andExpect(jsonPath("$.errors[0].field").value("configuration"));
+    }
+
+    @org.junit.jupiter.api.Test
+    void unexpectedPreviewExceptionUsesSanitizedSchedulingProblemDetails() throws Exception {
+        when(previews.preview(any(), any())).thenThrow(new IllegalStateException("private failure detail"));
+        mvc.perform(post("/api/tournaments/{id}/schedule/preview", TOURNAMENT)
+                        .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(configuration())))
+                .andExpect(status().isInternalServerError())
+                .andExpect(jsonPath("$.code").value("INTERNAL_FAILURE"))
+                .andExpect(jsonPath("$.detail").value("Schedule generation failed. Try again."));
     }
 }

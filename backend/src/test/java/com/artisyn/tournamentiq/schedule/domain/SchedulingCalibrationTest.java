@@ -20,6 +20,14 @@ import java.util.Arrays;
 import java.util.List;
 
 class SchedulingCalibrationTest {
+    @org.junit.jupiter.api.Test
+    void rejectsLockDurationsThatPostgresCannotApplyExactly() {
+        for (Duration invalid : List.of(Duration.ZERO, Duration.ofNanos(999_999),
+                Duration.ofNanos(1_500_000), Duration.ofMillis(Integer.MAX_VALUE + 1L))) {
+            org.assertj.core.api.Assertions.assertThatIllegalArgumentException()
+                    .isThrownBy(() -> new TournamentLockProperties(invalid));
+        }
+    }
     private static final Duration CORPUS_PASS_THRESHOLD = Duration.ofSeconds(5);
 
     public static void main(String[] args) throws Exception {
