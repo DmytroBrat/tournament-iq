@@ -676,6 +676,29 @@ button:disabled {
   font-size: 13px;
 }
 
+.schedule-generator {
+  margin-block: 16px;
+  padding: 18px;
+  border: 1px solid #d4e3db;
+  border-radius: 12px;
+  background: white;
+}
+
+.schedule-generator :is(h2, h3) { margin-block: 0 10px; font-weight: 700; }
+.generator-settings, .generator-fields { min-width: 0; border: 0; padding: 0; margin: 0; }
+.generator-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: 11px;
+}
+.generator-fields { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; }
+.generator-fields legend { font-size: 13px; font-weight: 650; }
+.generator-fields label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+.generator-fields input[type="checkbox"] { width: auto; min-height: auto; }
+.generator-preview { margin-top: 18px; }
+.generator-table-wrap { overflow-x: auto; }
+.generator-table-wrap table { min-width: 580px; }
+
 .dialog-actions {
   display: flex;
   justify-content: end;
