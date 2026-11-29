@@ -16,6 +16,10 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 
+tournament:
+  lock:
+    wait-timeout: 2s
+
 ---
 spring:
   config:

@@ -1,6 +1,6 @@
 # TournamentIQ
 
-TournamentIQ is a small football tournament manager for the ArtiSyn Implementation Harness demonstration. Create and view tournaments, register teams and fields, and enter matches manually to build a chronological schedule.
+TournamentIQ is a football tournament manager for the ArtiSyn Implementation Harness demonstration. Create tournaments, register teams and football fields, and enter matches manually or generate a round-robin match schedule.
 
 ## Run with Docker Compose
 
@@ -15,6 +15,8 @@ Open **http://localhost:3000**. The REST API is also available at **http://local
 Compose enables the `demo` profile by default. Riverside Cup 2026 has eight fictional teams, three fields, and eight fixed matches on 28–29 November 2026. Westbrook Friendly starts empty. Flyway inserts the same IDs and times into a fresh demo database, and Compose keeps changes in a named PostgreSQL volume. Run `docker compose down` to stop the application and keep the data.
 
 To start with an empty database, use a fresh Compose project or volume and set `SPRING_PROFILES_ACTIVE=default` before running Compose. Changing the profile on an existing database preserves previously seeded records.
+
+To try generation, open Westbrook Friendly and register at least two teams and one football field. In Schedule, choose playing dates and times, preview the proposal, then select **Save schedule**. Generation requires an empty match schedule and supports up to 12 teams. [Generated Scheduling API](<docs/System Architecture (LLD)/API/Generated Scheduling.md>)
 
 ## Local development
 
@@ -53,6 +55,8 @@ Tournament, team, and field creation take a JSON object with a `name` of up to 1
 | GET, POST | `/api/tournaments/{tournamentId}/fields` | List or register fields |
 | POST | `/api/tournaments/{tournamentId}/matches` | Create a match |
 | GET | `/api/tournaments/{tournamentId}/schedule` | List matches by start time |
+| POST | `/api/tournaments/{tournamentId}/schedule/preview` | Generate a proposal for an empty match schedule |
+| POST | `/api/tournaments/{tournamentId}/schedule` | Validate and save the proposal |
 
 The API checks that teams differ, that the selected teams and field belong to the tournament, and that the end follows the start. Error responses use `application/problem+json` with a machine-readable `code` and an `errors` array of field messages where applicable.
 
@@ -62,7 +66,7 @@ The API checks that teams differ, that the selected teams and field belong to th
 - `backend/src/main/resources/db/` contains Flyway schema migrations and the profile-controlled demo seed. Hibernate validates the resulting schema.
 - `frontend/` contains the React, TypeScript, Vite, and Tailwind CSS interface.
 
-Run `./mvnw test` in `backend/` for the JUnit 5 unit and REST integration tests. Integration tests require Docker and start their own PostgreSQL instance through Testcontainers. Run `npm run build` in `frontend/` to type-check and build the web app.
+Run `./mvnw test` in `backend/` for Java unit and REST integration tests. Integration tests require Docker and start their own PostgreSQL instance through Testcontainers. Run `npm test` and `npm run build` in `frontend/` to verify scheduling state, type-check, and build the web app.
 
 ## Harness and architecture
 

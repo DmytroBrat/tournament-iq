@@ -1,0 +1,4336 @@
+{
+  "schema_version": 2,
+  "lifecycle": "dev",
+  "ticket": "TQ-001",
+  "author": "dmytro.bratiushchenko-ext",
+  "tracking_started_at": "2026-11-28T08:18:59.712Z",
+  "ticket_created_at": null,
+  "ticket_created_source": null,
+  "started_at": "2026-11-28T08:18:59.771Z",
+  "completed_at": "2026-11-29T16:38:45.921Z",
+  "coverage": "from_tracking_start",
+  "stages": [
+    {
+      "id": "context",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "77957087-0925-42ac-af34-1bfa2420e8ea",
+          "started_at": "2026-11-28T08:18:59.771Z",
+          "ended_at": "2026-11-28T08:22:43.975Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "ceremony",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "cefecc18-f023-4dab-93d9-45b385f128c7",
+          "started_at": "2026-11-28T08:22:44.034Z",
+          "ended_at": "2026-11-28T08:45:14.264Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "plan",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "c7602ab6-a55e-4a18-8a84-33b1dcc62daf",
+          "started_at": "2026-11-28T08:45:14.325Z",
+          "ended_at": "2026-11-28T09:34:08.109Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "implement",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+          "started_at": "2026-11-28T09:34:08.179Z",
+          "ended_at": "2026-11-29T11:03:14.947Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": [
+        "failed_check"
+      ]
+    },
+    {
+      "id": "test",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+          "started_at": "2026-11-29T11:03:15.016Z",
+          "ended_at": "2026-11-29T11:23:30.659Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "document",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "232a905a-221d-459c-b445-4a273efa9505",
+          "started_at": "2026-11-29T11:23:30.732Z",
+          "ended_at": "2026-11-29T16:30:56.578Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "completion",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "4a35d424-e8d8-4669-aacc-fbe5b21bea4f",
+          "started_at": "2026-11-29T16:30:56.641Z",
+          "ended_at": "2026-11-29T16:38:45.859Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Tests: executable scheduling contracts",
+      "order": 1,
+      "plan_ref": "1-plan.md#step-1",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "293264c9-dd27-4983-b2d2-649f4c0d83a5",
+          "started_at": "2026-11-28T09:34:32.777Z",
+          "ended_at": "2026-11-28T18:00:51.676Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": [
+        "failed_check"
+      ]
+    },
+    {
+      "id": "step-02",
+      "title": "Calibration: bounded policy and benchmark record",
+      "order": 2,
+      "plan_ref": "1-plan.md#step-2",
+      "depends_on": [
+        "step-01"
+      ],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "8a82ec0c-4c62-4e51-b609-a9108f0c4f90",
+          "started_at": "2026-11-28T18:01:23.441Z",
+          "ended_at": "2026-11-28T18:27:32.980Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": [
+        "failed_check"
+      ]
+    },
+    {
+      "id": "step-03",
+      "title": "API domain: normalization, fixtures, candidates, and capacity",
+      "order": 3,
+      "plan_ref": "1-plan.md#step-3",
+      "depends_on": [
+        "step-02"
+      ],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "c21e4272-2ad8-4219-a992-4819f3d6b872",
+          "started_at": "2026-11-28T18:28:25.821Z",
+          "ended_at": "2026-11-28T18:34:50.063Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-04",
+      "title": "API domain: deterministic bounded CSP placement",
+      "order": 4,
+      "plan_ref": "1-plan.md#step-4",
+      "depends_on": [
+        "step-03"
+      ],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "829a723d-6b00-4c95-b8b1-a2ffbf612d58",
+          "started_at": "2026-11-28T18:35:05.749Z",
+          "ended_at": "2026-11-29T04:07:39.777Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-05",
+      "title": "API domain: independent validation and failure model",
+      "order": 5,
+      "plan_ref": "1-plan.md#step-5",
+      "depends_on": [
+        "step-03"
+      ],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541",
+          "started_at": "2026-11-29T04:07:58.390Z",
+          "ended_at": "2026-11-29T04:16:20.126Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-06",
+      "title": "API application: side-effect-free preview",
+      "order": 6,
+      "plan_ref": "1-plan.md#step-6",
+      "depends_on": [
+        "step-04",
+        "step-05"
+      ],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0",
+          "started_at": "2026-11-29T04:16:38.991Z",
+          "ended_at": "2026-11-29T05:15:09.181Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": [
+        "failed_check"
+      ]
+    },
+    {
+      "id": "step-07",
+      "title": "API boundary: preview REST and Problem Details",
+      "order": 7,
+      "plan_ref": "1-plan.md#step-7",
+      "depends_on": [
+        "step-06"
+      ],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "41a75340-20c1-48b0-91b2-d1f52324bb9f",
+          "started_at": "2026-11-29T05:15:29.156Z",
+          "ended_at": "2026-11-29T05:19:59.597Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-08",
+      "title": "API persistence: atomic save and tournament-first locking",
+      "order": 8,
+      "plan_ref": "1-plan.md#step-8",
+      "depends_on": [
+        "step-05",
+        "step-07"
+      ],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "b2b57d8f-f851-4c7e-819a-1394f9b1c8d6",
+          "started_at": "2026-11-29T05:20:19.526Z",
+          "ended_at": "2026-11-29T06:45:16.093Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": [
+        "failed_check"
+      ]
+    },
+    {
+      "id": "step-09",
+      "title": "Web boundary: typed preview/save client and errors",
+      "order": 9,
+      "plan_ref": "1-plan.md#step-9",
+      "depends_on": [
+        "step-07",
+        "step-08"
+      ],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "cb4bbfc3-a953-47e1-ac76-37515eb178f9",
+          "started_at": "2026-11-29T06:45:16.157Z",
+          "ended_at": "2026-11-29T06:47:35.809Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-10",
+      "title": "Web application: configure, preview, and explicit save",
+      "order": 10,
+      "plan_ref": "1-plan.md#step-10",
+      "depends_on": [
+        "step-09"
+      ],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "2c018b38-b691-4048-afbd-2cb45cff7d38",
+          "started_at": "2026-11-29T06:47:35.874Z",
+          "ended_at": "2026-11-29T10:55:45.178Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    }
+  ],
+  "intervals": [
+    {
+      "id": "7f776456-d137-46b4-b853-909e54645995",
+      "stage_id": "context",
+      "stage_attempt_id": "77957087-0925-42ac-af34-1bfa2420e8ea",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-11-28T08:18:59.771Z",
+      "ended_at": "2026-11-28T08:21:28.265Z",
+      "last_observed_at": "2026-11-28T08:21:28.265Z"
+    },
+    {
+      "id": "ef8c98cc-66ca-4d7e-a73a-bbe9c72f6e43",
+      "stage_id": "context",
+      "stage_attempt_id": "77957087-0925-42ac-af34-1bfa2420e8ea",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting context sign-off",
+      "started_at": "2026-11-28T08:21:28.265Z",
+      "ended_at": "2026-11-28T08:22:01.914Z",
+      "last_observed_at": "2026-11-28T08:22:01.914Z"
+    },
+    {
+      "id": "11d9c196-c918-4d15-8b2c-38d10b379a5d",
+      "stage_id": "context",
+      "stage_attempt_id": "77957087-0925-42ac-af34-1bfa2420e8ea",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-11-28T08:22:01.914Z",
+      "ended_at": "2026-11-28T08:22:11.919Z",
+      "last_observed_at": "2026-11-28T08:22:11.919Z"
+    },
+    {
+      "id": "6294c3c2-dacc-489c-bce1-bc93f9999741",
+      "stage_id": "context",
+      "stage_attempt_id": "77957087-0925-42ac-af34-1bfa2420e8ea",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting context sign-off",
+      "started_at": "2026-11-28T08:22:11.919Z",
+      "ended_at": "2026-11-28T08:22:43.854Z",
+      "last_observed_at": "2026-11-28T08:22:43.854Z"
+    },
+    {
+      "id": "0871acaa-60eb-46b8-9a76-f8606fe71a96",
+      "stage_id": "context",
+      "stage_attempt_id": "77957087-0925-42ac-af34-1bfa2420e8ea",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-11-28T08:22:43.854Z",
+      "ended_at": "2026-11-28T08:22:43.975Z",
+      "last_observed_at": "2026-11-28T08:22:43.975Z"
+    },
+    {
+      "id": "d7fd3ae2-51a5-47e6-b8f5-892a95ebc067",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "cefecc18-f023-4dab-93d9-45b385f128c7",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-11-28T08:22:44.034Z",
+      "ended_at": "2026-11-28T08:23:03.056Z",
+      "last_observed_at": "2026-11-28T08:23:03.056Z"
+    },
+    {
+      "id": "84aa41f8-932a-4bc2-b6be-ebb532273de8",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "cefecc18-f023-4dab-93d9-45b385f128c7",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting feature branch checkout",
+      "started_at": "2026-11-28T08:23:03.056Z",
+      "ended_at": "2026-11-28T08:25:25.793Z",
+      "last_observed_at": "2026-11-28T08:25:25.793Z"
+    },
+    {
+      "id": "8d7eb23a-e61a-4365-9504-59985ecdf245",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "cefecc18-f023-4dab-93d9-45b385f128c7",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-11-28T08:25:25.793Z",
+      "ended_at": "2026-11-28T08:25:46.738Z",
+      "last_observed_at": "2026-11-28T08:25:46.738Z"
+    },
+    {
+      "id": "f3e88823-fbc2-4d21-b6b2-a37d48024a0c",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "cefecc18-f023-4dab-93d9-45b385f128c7",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting commit",
+      "started_at": "2026-11-28T08:25:46.738Z",
+      "ended_at": "2026-11-28T08:45:07.011Z",
+      "last_observed_at": "2026-11-28T08:45:07.011Z"
+    },
+    {
+      "id": "ecaafad7-1a7c-4eac-b6d1-8eb1dda9b8fa",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "cefecc18-f023-4dab-93d9-45b385f128c7",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-11-28T08:45:07.011Z",
+      "ended_at": "2026-11-28T08:45:14.264Z",
+      "last_observed_at": "2026-11-28T08:45:14.264Z"
+    },
+    {
+      "id": "caea8d09-e741-49da-a11e-f3c0651f745f",
+      "stage_id": "plan",
+      "stage_attempt_id": "c7602ab6-a55e-4a18-8a84-33b1dcc62daf",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-11-28T08:45:14.325Z",
+      "ended_at": "2026-11-28T08:53:29.754Z",
+      "last_observed_at": "2026-11-28T08:53:29.754Z"
+    },
+    {
+      "id": "63bc4fb0-fe50-49cb-8d46-f581cc2a6a09",
+      "stage_id": "plan",
+      "stage_attempt_id": "c7602ab6-a55e-4a18-8a84-33b1dcc62daf",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting plan sign-off and RF-001 decision",
+      "started_at": "2026-11-28T08:53:29.754Z",
+      "ended_at": "2026-11-28T09:33:02.503Z",
+      "last_observed_at": "2026-11-28T09:33:02.503Z"
+    },
+    {
+      "id": "3ce3f6e9-eaaf-49cd-8326-a1817547c088",
+      "stage_id": "plan",
+      "stage_attempt_id": "c7602ab6-a55e-4a18-8a84-33b1dcc62daf",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-11-28T09:33:02.503Z",
+      "ended_at": "2026-11-28T09:33:25.098Z",
+      "last_observed_at": "2026-11-28T09:33:25.098Z"
+    },
+    {
+      "id": "880d5452-d3e4-47c6-8b24-7e3cc8523a63",
+      "stage_id": "plan",
+      "stage_attempt_id": "c7602ab6-a55e-4a18-8a84-33b1dcc62daf",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting commit",
+      "started_at": "2026-11-28T09:33:25.098Z",
+      "ended_at": "2026-11-28T09:34:01.306Z",
+      "last_observed_at": "2026-11-28T09:34:01.306Z"
+    },
+    {
+      "id": "0559b1ff-f21a-4dd7-9913-fd3d387e08ac",
+      "stage_id": "plan",
+      "stage_attempt_id": "c7602ab6-a55e-4a18-8a84-33b1dcc62daf",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-11-28T09:34:01.306Z",
+      "ended_at": "2026-11-28T09:34:08.109Z",
+      "last_observed_at": "2026-11-28T09:34:08.109Z"
+    },
+    {
+      "id": "65f17510-fcf0-4b91-b039-91f1e420364e",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T09:34:08.179Z",
+      "ended_at": "2026-11-28T09:34:32.777Z",
+      "last_observed_at": "2026-11-28T09:34:32.777Z"
+    },
+    {
+      "id": "d5fe5477-5740-42d5-be77-460a4cf993ba",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T09:34:32.777Z",
+      "ended_at": "2026-11-28T09:40:46.253Z",
+      "last_observed_at": "2026-11-28T09:40:46.253Z"
+    },
+    {
+      "id": "ce6219db-4e2c-4d6e-b42b-2b66baeb0592",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T09:40:46.253Z",
+      "ended_at": "2026-11-28T09:40:48.797Z",
+      "last_observed_at": "2026-11-28T09:40:48.797Z"
+    },
+    {
+      "id": "0482d497-88c6-4242-818a-79b1ae6d39ef",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T09:40:48.797Z",
+      "ended_at": "2026-11-28T09:41:16.115Z",
+      "last_observed_at": "2026-11-28T09:41:16.115Z"
+    },
+    {
+      "id": "cedfde12-e9e1-4a4d-8b2f-43ad8ca93200",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T09:41:16.115Z",
+      "ended_at": "2026-11-28T09:41:16.539Z",
+      "last_observed_at": "2026-11-28T09:41:16.539Z"
+    },
+    {
+      "id": "a38205c8-1289-41a4-92d2-50d1461fc59e",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T09:41:16.539Z",
+      "ended_at": "2026-11-28T09:41:31.484Z",
+      "last_observed_at": "2026-11-28T09:41:31.484Z"
+    },
+    {
+      "id": "f1654e65-718c-42aa-9ebb-893bd5bd6a4c",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T09:41:31.484Z",
+      "ended_at": "2026-11-28T09:41:34.537Z",
+      "last_observed_at": "2026-11-28T09:41:34.537Z"
+    },
+    {
+      "id": "4848b3e8-6335-465d-a96a-29a17872f1c1",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T09:41:34.537Z",
+      "ended_at": "2026-11-28T17:56:07.516Z",
+      "last_observed_at": "2026-11-28T17:56:07.516Z"
+    },
+    {
+      "id": "cb08b246-4cc4-4959-9278-03c50edc62e4",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T17:56:07.516Z",
+      "ended_at": "2026-11-28T17:56:12.856Z",
+      "last_observed_at": "2026-11-28T17:56:12.856Z"
+    },
+    {
+      "id": "f349e5f1-80ba-448c-b57a-e404c6274d92",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T17:56:12.856Z",
+      "ended_at": "2026-11-28T17:56:47.845Z",
+      "last_observed_at": "2026-11-28T17:56:47.845Z"
+    },
+    {
+      "id": "9ddb4523-cf65-4dcc-a6dd-45097fcd42a2",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T17:56:47.845Z",
+      "ended_at": "2026-11-28T17:56:50.650Z",
+      "last_observed_at": "2026-11-28T17:56:50.650Z"
+    },
+    {
+      "id": "ac57903d-5a1c-4c96-8e77-fadad613560d",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T17:56:50.650Z",
+      "ended_at": "2026-11-28T17:56:56.122Z",
+      "last_observed_at": "2026-11-28T17:56:56.122Z"
+    },
+    {
+      "id": "1cb072d5-da1b-404f-befc-a85a0a49d130",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T17:56:56.122Z",
+      "ended_at": "2026-11-28T17:56:57.226Z",
+      "last_observed_at": "2026-11-28T17:56:57.226Z"
+    },
+    {
+      "id": "a3d55211-1ac2-49de-8f07-ebc568b1d604",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T17:56:57.226Z",
+      "ended_at": "2026-11-28T18:00:08.957Z",
+      "last_observed_at": "2026-11-28T18:00:08.957Z"
+    },
+    {
+      "id": "7ab2039e-ff72-447c-a869-4a93bc8e1622",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T18:00:08.957Z",
+      "ended_at": "2026-11-28T18:00:12.688Z",
+      "last_observed_at": "2026-11-28T18:00:12.688Z"
+    },
+    {
+      "id": "a31ee95f-fe8d-4e52-bcde-c96b7660bd0d",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T18:00:12.688Z",
+      "ended_at": "2026-11-28T18:00:51.676Z",
+      "last_observed_at": "2026-11-28T18:00:51.676Z"
+    },
+    {
+      "id": "5b4d1ef5-8992-4acf-aef7-51ba22a2a40c",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "8a82ec0c-4c62-4e51-b609-a9108f0c4f90"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T18:01:23.441Z",
+      "ended_at": "2026-11-28T18:05:12.267Z",
+      "last_observed_at": "2026-11-28T18:05:12.267Z"
+    },
+    {
+      "id": "a705d3e0-ee06-4b82-8220-b404951b55a9",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "8a82ec0c-4c62-4e51-b609-a9108f0c4f90"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T18:05:12.267Z",
+      "ended_at": "2026-11-28T18:05:20.264Z",
+      "last_observed_at": "2026-11-28T18:05:20.264Z"
+    },
+    {
+      "id": "b336dfa3-a8f5-42ca-8c19-ab491c0ce839",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "8a82ec0c-4c62-4e51-b609-a9108f0c4f90"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T18:05:20.264Z",
+      "ended_at": "2026-11-28T18:06:01.946Z",
+      "last_observed_at": "2026-11-28T18:06:01.946Z"
+    },
+    {
+      "id": "20272cfe-3e2b-4ad1-89a5-5aa66f283a20",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "8a82ec0c-4c62-4e51-b609-a9108f0c4f90"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T18:06:01.946Z",
+      "ended_at": "2026-11-28T18:06:05.319Z",
+      "last_observed_at": "2026-11-28T18:06:05.319Z"
+    },
+    {
+      "id": "8ed33a6c-3af2-4061-9c1b-08f901052e69",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "8a82ec0c-4c62-4e51-b609-a9108f0c4f90"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T18:06:05.319Z",
+      "ended_at": "2026-11-28T18:24:51.742Z",
+      "last_observed_at": "2026-11-28T18:24:51.742Z"
+    },
+    {
+      "id": "f5d4bb6b-0625-420f-a68f-4f21ac56f5dd",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "8a82ec0c-4c62-4e51-b609-a9108f0c4f90"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T18:24:51.742Z",
+      "ended_at": "2026-11-28T18:24:57.139Z",
+      "last_observed_at": "2026-11-28T18:24:57.139Z"
+    },
+    {
+      "id": "506e7cd2-0b54-4924-b730-67f9056d5622",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "8a82ec0c-4c62-4e51-b609-a9108f0c4f90"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T18:24:57.139Z",
+      "ended_at": "2026-11-28T18:25:17.639Z",
+      "last_observed_at": "2026-11-28T18:25:17.639Z"
+    },
+    {
+      "id": "a13063dd-8dad-49a0-9d65-504481c1ed73",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "8a82ec0c-4c62-4e51-b609-a9108f0c4f90"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T18:25:17.639Z",
+      "ended_at": "2026-11-28T18:25:26.906Z",
+      "last_observed_at": "2026-11-28T18:25:26.906Z"
+    },
+    {
+      "id": "f5370a5d-95b4-438d-bf0e-ef9f77f51d97",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "8a82ec0c-4c62-4e51-b609-a9108f0c4f90"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T18:25:26.906Z",
+      "ended_at": "2026-11-28T18:27:32.980Z",
+      "last_observed_at": "2026-11-28T18:27:32.980Z"
+    },
+    {
+      "id": "041daf0d-7cb8-475c-b4b9-273cd946543e",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T18:28:25.821Z",
+      "ended_at": "2026-11-28T18:30:51.507Z",
+      "last_observed_at": "2026-11-28T18:30:51.507Z"
+    },
+    {
+      "id": "c17bbdab-eac6-49f9-9baf-6cacaebe6940",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T18:30:51.507Z",
+      "ended_at": "2026-11-28T18:30:56.601Z",
+      "last_observed_at": "2026-11-28T18:30:56.601Z"
+    },
+    {
+      "id": "59eb4627-3da4-4f18-8577-92ca785644dc",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T18:30:56.601Z",
+      "ended_at": "2026-11-28T18:31:34.986Z",
+      "last_observed_at": "2026-11-28T18:31:34.986Z"
+    },
+    {
+      "id": "2356bb0e-b2c2-438f-915c-879db1f8a13a",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T18:31:34.986Z",
+      "ended_at": "2026-11-28T18:31:37.892Z",
+      "last_observed_at": "2026-11-28T18:31:37.892Z"
+    },
+    {
+      "id": "bd2e9580-3c52-4de3-85dc-69ffd20fd596",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T18:31:37.892Z",
+      "ended_at": "2026-11-28T18:32:21.097Z",
+      "last_observed_at": "2026-11-28T18:32:21.097Z"
+    },
+    {
+      "id": "03b1834a-2e11-4c0f-8ca7-d24bc8394f6c",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T18:32:21.097Z",
+      "ended_at": "2026-11-28T18:32:23.516Z",
+      "last_observed_at": "2026-11-28T18:32:23.516Z"
+    },
+    {
+      "id": "40e92da9-f6ed-480f-b74c-51d5d4207ae2",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T18:32:23.516Z",
+      "ended_at": "2026-11-28T18:32:23.572Z",
+      "last_observed_at": "2026-11-28T18:32:23.572Z"
+    },
+    {
+      "id": "762f0f3a-81a8-4d86-a5f5-5b63e712484a",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T18:32:23.572Z",
+      "ended_at": "2026-11-28T18:32:25.998Z",
+      "last_observed_at": "2026-11-28T18:32:25.998Z"
+    },
+    {
+      "id": "35ae4eb5-45a1-4a92-8933-95e9f7fc5675",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T18:32:25.998Z",
+      "ended_at": "2026-11-28T18:34:11.191Z",
+      "last_observed_at": "2026-11-28T18:34:11.191Z"
+    },
+    {
+      "id": "51096ac8-35d8-44bb-ae1c-6431a24925ea",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T18:34:11.191Z",
+      "ended_at": "2026-11-28T18:34:14.024Z",
+      "last_observed_at": "2026-11-28T18:34:14.024Z"
+    },
+    {
+      "id": "e83e6629-a451-4448-b410-29796cebb9a3",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T18:34:14.024Z",
+      "ended_at": "2026-11-28T18:34:14.080Z",
+      "last_observed_at": "2026-11-28T18:34:14.080Z"
+    },
+    {
+      "id": "d0642a66-de0c-4290-9f3b-cbd09d349e9a",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T18:34:14.080Z",
+      "ended_at": "2026-11-28T18:34:16.501Z",
+      "last_observed_at": "2026-11-28T18:34:16.501Z"
+    },
+    {
+      "id": "19e50bcb-5a4c-4ec5-9ffd-b0e20240ef52",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T18:34:16.501Z",
+      "ended_at": "2026-11-28T18:34:50.063Z",
+      "last_observed_at": "2026-11-28T18:34:50.063Z"
+    },
+    {
+      "id": "ba4ef4ed-6352-4ec4-bfeb-c8633627c9e1",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "829a723d-6b00-4c95-b8b1-a2ffbf612d58"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T18:35:05.749Z",
+      "ended_at": "2026-11-28T18:53:52.566Z",
+      "last_observed_at": "2026-11-28T18:53:52.566Z"
+    },
+    {
+      "id": "f461dac7-2ad9-45d4-a6ce-d86390309537",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "829a723d-6b00-4c95-b8b1-a2ffbf612d58"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-28T18:53:52.566Z",
+      "ended_at": "2026-11-28T18:53:55.351Z",
+      "last_observed_at": "2026-11-28T18:53:55.351Z"
+    },
+    {
+      "id": "3c544aba-7525-4bd0-9459-fa23255b2748",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "829a723d-6b00-4c95-b8b1-a2ffbf612d58"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-28T18:53:55.351Z",
+      "ended_at": "2026-11-29T04:00:26.302Z",
+      "last_observed_at": "2026-11-29T04:00:26.302Z"
+    },
+    {
+      "id": "741febe6-6030-4fb9-8611-46191a855e20",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "829a723d-6b00-4c95-b8b1-a2ffbf612d58"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T04:00:26.302Z",
+      "ended_at": "2026-11-29T04:02:50.962Z",
+      "last_observed_at": "2026-11-29T04:02:50.962Z"
+    },
+    {
+      "id": "f6875dfb-99b3-4357-a4e8-f07fbf9d8580",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "829a723d-6b00-4c95-b8b1-a2ffbf612d58"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T04:05:06.343Z",
+      "ended_at": "2026-11-29T04:05:15.034Z",
+      "last_observed_at": "2026-11-29T04:05:15.034Z"
+    },
+    {
+      "id": "2f8483e9-49bc-4574-a3e7-a4f93b83ee7d",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "829a723d-6b00-4c95-b8b1-a2ffbf612d58"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T04:05:15.034Z",
+      "ended_at": "2026-11-29T04:07:39.777Z",
+      "last_observed_at": "2026-11-29T04:07:39.777Z"
+    },
+    {
+      "id": "6fd5dc11-857e-4728-9efd-5a1b07988b35",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T04:07:58.390Z",
+      "ended_at": "2026-11-29T04:09:40.693Z",
+      "last_observed_at": "2026-11-29T04:09:40.693Z"
+    },
+    {
+      "id": "52ae28d7-5e21-41ba-927e-f72112a96c90",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T04:09:40.693Z",
+      "ended_at": "2026-11-29T04:09:46.367Z",
+      "last_observed_at": "2026-11-29T04:09:46.367Z"
+    },
+    {
+      "id": "24f5e349-a6f1-441a-afed-737507d10926",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T04:09:46.367Z",
+      "ended_at": "2026-11-29T04:09:54.608Z",
+      "last_observed_at": "2026-11-29T04:09:54.608Z"
+    },
+    {
+      "id": "85702950-5d8e-46f7-aa85-3376ffd5933d",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T04:09:54.608Z",
+      "ended_at": "2026-11-29T04:09:57.502Z",
+      "last_observed_at": "2026-11-29T04:09:57.502Z"
+    },
+    {
+      "id": "6daf3d4c-ec6b-4c2a-9e87-145d96c9eed0",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T04:09:57.502Z",
+      "ended_at": "2026-11-29T04:10:41.734Z",
+      "last_observed_at": "2026-11-29T04:10:41.734Z"
+    },
+    {
+      "id": "0889923c-2214-422c-8c78-cf91772f064a",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T04:10:41.734Z",
+      "ended_at": "2026-11-29T04:10:44.238Z",
+      "last_observed_at": "2026-11-29T04:10:44.238Z"
+    },
+    {
+      "id": "99fced01-4596-4eb4-92d5-70bfb4845020",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T04:10:44.238Z",
+      "ended_at": "2026-11-29T04:10:44.295Z",
+      "last_observed_at": "2026-11-29T04:10:44.295Z"
+    },
+    {
+      "id": "690ee54d-7d0c-4dd8-91cd-dd25dfaef11d",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T04:10:44.295Z",
+      "ended_at": "2026-11-29T04:10:48.321Z",
+      "last_observed_at": "2026-11-29T04:10:48.321Z"
+    },
+    {
+      "id": "af5bb9b2-abec-4c43-84f3-a2851299255d",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T04:10:48.321Z",
+      "ended_at": "2026-11-29T04:15:24.512Z",
+      "last_observed_at": "2026-11-29T04:15:24.512Z"
+    },
+    {
+      "id": "315cca89-2362-429b-b459-aef457b4cb4d",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T04:15:24.512Z",
+      "ended_at": "2026-11-29T04:15:27.877Z",
+      "last_observed_at": "2026-11-29T04:15:27.877Z"
+    },
+    {
+      "id": "9c25c9bd-341b-4ea3-a11d-8c0543676eac",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T04:15:27.877Z",
+      "ended_at": "2026-11-29T04:15:27.932Z",
+      "last_observed_at": "2026-11-29T04:15:27.932Z"
+    },
+    {
+      "id": "b8d10f1a-3ede-428d-834b-187c2f504c97",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T04:15:27.932Z",
+      "ended_at": "2026-11-29T04:15:32.058Z",
+      "last_observed_at": "2026-11-29T04:15:32.058Z"
+    },
+    {
+      "id": "ad5a8cac-517f-4416-8499-1d9c9850d078",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T04:15:32.058Z",
+      "ended_at": "2026-11-29T04:16:20.126Z",
+      "last_observed_at": "2026-11-29T04:16:20.126Z"
+    },
+    {
+      "id": "b3530004-ae4b-4060-b159-805b78d99114",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T04:16:38.991Z",
+      "ended_at": "2026-11-29T04:17:46.318Z",
+      "last_observed_at": "2026-11-29T04:17:46.318Z"
+    },
+    {
+      "id": "60e59a99-ce33-4f45-a861-08fd6a7d334c",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T04:17:46.318Z",
+      "ended_at": "2026-11-29T04:17:49.716Z",
+      "last_observed_at": "2026-11-29T04:17:49.716Z"
+    },
+    {
+      "id": "6a295613-0800-4f07-bab8-0f369fa7fa12",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T04:17:49.716Z",
+      "ended_at": "2026-11-29T04:18:57.218Z",
+      "last_observed_at": "2026-11-29T04:18:57.218Z"
+    },
+    {
+      "id": "3a1eec50-5954-4fe0-88ef-2bf702ce6ed4",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T04:18:57.218Z",
+      "ended_at": "2026-11-29T04:19:06.184Z",
+      "last_observed_at": "2026-11-29T04:19:06.184Z"
+    },
+    {
+      "id": "132b6216-ec3c-496f-8f76-64342c70dcfd",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T04:19:06.184Z",
+      "ended_at": "2026-11-29T04:22:01.789Z",
+      "last_observed_at": "2026-11-29T04:22:01.789Z"
+    },
+    {
+      "id": "798b0a5c-dbbf-4e84-944c-ce23bf34b616",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T04:22:01.789Z",
+      "ended_at": "2026-11-29T04:22:05.180Z",
+      "last_observed_at": "2026-11-29T04:22:05.180Z"
+    },
+    {
+      "id": "2e3176da-110d-4356-bb32-38c465fbf942",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T04:22:05.180Z",
+      "ended_at": "2026-11-29T04:22:05.237Z",
+      "last_observed_at": "2026-11-29T04:22:05.237Z"
+    },
+    {
+      "id": "23d2ca3c-aeed-4365-b70a-cce88ab10d45",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T04:22:05.237Z",
+      "ended_at": "2026-11-29T04:22:28.970Z",
+      "last_observed_at": "2026-11-29T04:22:28.970Z"
+    },
+    {
+      "id": "b0953b60-1c21-4487-90bd-2caebef3eb2b",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T04:22:28.970Z",
+      "ended_at": "2026-11-29T04:35:53.572Z",
+      "last_observed_at": "2026-11-29T04:35:53.572Z"
+    },
+    {
+      "id": "1851433a-a087-45a1-bc23-299254048aca",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T04:35:53.572Z",
+      "ended_at": "2026-11-29T04:35:57.171Z",
+      "last_observed_at": "2026-11-29T04:35:57.171Z"
+    },
+    {
+      "id": "3f7ac9e8-d8de-4a72-a88c-34ad14c54683",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T04:35:57.171Z",
+      "ended_at": "2026-11-29T04:36:11.276Z",
+      "last_observed_at": "2026-11-29T04:36:11.276Z"
+    },
+    {
+      "id": "a0b2bdbb-0ed0-4b27-94d1-50b28a7972ad",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T04:36:11.276Z",
+      "ended_at": "2026-11-29T04:36:18.867Z",
+      "last_observed_at": "2026-11-29T04:36:18.867Z"
+    },
+    {
+      "id": "df3ab6dd-2ef2-499a-93d5-b7c6691e122c",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T04:36:18.867Z",
+      "ended_at": "2026-11-29T05:13:58.365Z",
+      "last_observed_at": "2026-11-29T05:13:58.365Z"
+    },
+    {
+      "id": "313f5d2b-7e67-45fa-ab98-6983afec8ba2",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T05:13:58.365Z",
+      "ended_at": "2026-11-29T05:14:03.954Z",
+      "last_observed_at": "2026-11-29T05:14:03.954Z"
+    },
+    {
+      "id": "85678757-6ea7-4856-9d4f-9c80352d57ef",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T05:14:03.954Z",
+      "ended_at": "2026-11-29T05:14:04.011Z",
+      "last_observed_at": "2026-11-29T05:14:04.011Z"
+    },
+    {
+      "id": "39594ad0-ffca-419c-8b9a-cf6bbdbe2a55",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T05:14:04.011Z",
+      "ended_at": "2026-11-29T05:14:14.778Z",
+      "last_observed_at": "2026-11-29T05:14:14.778Z"
+    },
+    {
+      "id": "adaf980a-20c6-4795-9253-e8cb627c06ea",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T05:14:14.778Z",
+      "ended_at": "2026-11-29T05:15:09.181Z",
+      "last_observed_at": "2026-11-29T05:15:09.181Z"
+    },
+    {
+      "id": "df8e9eed-1904-470b-9264-9d6f211c1358",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T05:15:29.156Z",
+      "ended_at": "2026-11-29T05:16:16.003Z",
+      "last_observed_at": "2026-11-29T05:16:16.003Z"
+    },
+    {
+      "id": "7d647712-7022-46d6-bdbb-ab853b5db1ab",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T05:16:16.003Z",
+      "ended_at": "2026-11-29T05:16:19.298Z",
+      "last_observed_at": "2026-11-29T05:16:19.298Z"
+    },
+    {
+      "id": "1402f1a0-d5b3-45b4-ab40-23a8c86931a6",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T05:16:19.298Z",
+      "ended_at": "2026-11-29T05:16:32.493Z",
+      "last_observed_at": "2026-11-29T05:16:32.493Z"
+    },
+    {
+      "id": "3a98d2bd-7bc5-482a-9eec-976d011b1360",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T05:16:32.493Z",
+      "ended_at": "2026-11-29T05:16:35.871Z",
+      "last_observed_at": "2026-11-29T05:16:35.871Z"
+    },
+    {
+      "id": "28186eda-aa71-4323-9ac9-db9d039e41e3",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T05:16:35.871Z",
+      "ended_at": "2026-11-29T05:16:50.166Z",
+      "last_observed_at": "2026-11-29T05:16:50.166Z"
+    },
+    {
+      "id": "c9e746c5-d28a-4fc5-8873-b5cc57643fec",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T05:16:50.166Z",
+      "ended_at": "2026-11-29T05:16:56.436Z",
+      "last_observed_at": "2026-11-29T05:16:56.436Z"
+    },
+    {
+      "id": "e755972a-e7c6-4d72-8724-f218dc56ef31",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T05:16:56.436Z",
+      "ended_at": "2026-11-29T05:19:08.014Z",
+      "last_observed_at": "2026-11-29T05:19:08.014Z"
+    },
+    {
+      "id": "f27d92d4-a150-4518-a133-32ae44cb5b85",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T05:19:08.014Z",
+      "ended_at": "2026-11-29T05:19:11.031Z",
+      "last_observed_at": "2026-11-29T05:19:11.031Z"
+    },
+    {
+      "id": "f104d83b-5bf1-492f-8bbb-3f2dd26ac2c9",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T05:19:11.031Z",
+      "ended_at": "2026-11-29T05:19:11.091Z",
+      "last_observed_at": "2026-11-29T05:19:11.091Z"
+    },
+    {
+      "id": "3b8bdd0e-5fb4-4ae4-b2da-8b27367bcb90",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T05:19:11.091Z",
+      "ended_at": "2026-11-29T05:19:14.440Z",
+      "last_observed_at": "2026-11-29T05:19:14.440Z"
+    },
+    {
+      "id": "949d21e8-86f8-4a22-b8a7-ae8fc0bcdd5c",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T05:19:14.440Z",
+      "ended_at": "2026-11-29T05:19:59.597Z",
+      "last_observed_at": "2026-11-29T05:19:59.597Z"
+    },
+    {
+      "id": "18d4b58a-0a27-4e68-9302-b9a128eebc57",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "b2b57d8f-f851-4c7e-819a-1394f9b1c8d6"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T05:20:19.526Z",
+      "ended_at": "2026-11-29T05:21:12.598Z",
+      "last_observed_at": "2026-11-29T05:21:12.598Z"
+    },
+    {
+      "id": "d0129bca-ed77-4d0a-838d-705da61ab77a",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "b2b57d8f-f851-4c7e-819a-1394f9b1c8d6"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T05:21:12.598Z",
+      "ended_at": "2026-11-29T05:21:15.994Z",
+      "last_observed_at": "2026-11-29T05:21:15.994Z"
+    },
+    {
+      "id": "8f95ecc0-ab31-4ae6-840c-da376f338066",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "b2b57d8f-f851-4c7e-819a-1394f9b1c8d6"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T05:21:15.994Z",
+      "ended_at": "2026-11-29T05:21:15.994Z",
+      "last_observed_at": "2026-11-29T05:21:15.994Z"
+    },
+    {
+      "id": "6d2ab99b-587d-432a-82f3-0a588f0aaa40",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "b2b57d8f-f851-4c7e-819a-1394f9b1c8d6"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T05:52:29.939Z",
+      "ended_at": "2026-11-29T05:54:03.533Z",
+      "last_observed_at": "2026-11-29T05:54:03.533Z"
+    },
+    {
+      "id": "3434a00c-ac16-403f-ac32-48632e3114ef",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "b2b57d8f-f851-4c7e-819a-1394f9b1c8d6"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T05:54:03.533Z",
+      "ended_at": "2026-11-29T05:54:36.807Z",
+      "last_observed_at": "2026-11-29T05:54:36.807Z"
+    },
+    {
+      "id": "abdadd44-20ab-4d15-95b7-eab4a6299631",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "b2b57d8f-f851-4c7e-819a-1394f9b1c8d6"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T05:54:36.807Z",
+      "ended_at": "2026-11-29T05:54:36.807Z",
+      "last_observed_at": "2026-11-29T05:54:36.807Z"
+    },
+    {
+      "id": "b600df4b-d004-41f2-b1b0-885c3e482d98",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "b2b57d8f-f851-4c7e-819a-1394f9b1c8d6"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T06:41:50.105Z",
+      "ended_at": "2026-11-29T06:42:21.996Z",
+      "last_observed_at": "2026-11-29T06:42:21.996Z"
+    },
+    {
+      "id": "72b718d8-8aa3-4239-b696-f4bd278b5d65",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "b2b57d8f-f851-4c7e-819a-1394f9b1c8d6"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T06:42:21.996Z",
+      "ended_at": "2026-11-29T06:43:41.825Z",
+      "last_observed_at": "2026-11-29T06:43:41.825Z"
+    },
+    {
+      "id": "d3fbacc1-2111-4a4e-8b60-b091c6f3e40b",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "b2b57d8f-f851-4c7e-819a-1394f9b1c8d6"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T06:43:41.825Z",
+      "ended_at": "2026-11-29T06:45:16.093Z",
+      "last_observed_at": "2026-11-29T06:45:16.093Z"
+    },
+    {
+      "id": "1e38d36b-de02-4568-975a-867cbadcac39",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "cb4bbfc3-a953-47e1-ac76-37515eb178f9"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T06:45:16.157Z",
+      "ended_at": "2026-11-29T06:46:11.653Z",
+      "last_observed_at": "2026-11-29T06:46:11.653Z"
+    },
+    {
+      "id": "0a0501f3-f629-4cfa-bbb6-fd2e3f162445",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "cb4bbfc3-a953-47e1-ac76-37515eb178f9"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T06:46:11.653Z",
+      "ended_at": "2026-11-29T06:46:11.976Z",
+      "last_observed_at": "2026-11-29T06:46:11.976Z"
+    },
+    {
+      "id": "11508c6d-f8e8-431f-bd30-d3254b66b870",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "cb4bbfc3-a953-47e1-ac76-37515eb178f9"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T06:46:11.976Z",
+      "ended_at": "2026-11-29T06:46:12.035Z",
+      "last_observed_at": "2026-11-29T06:46:12.035Z"
+    },
+    {
+      "id": "9d93e47c-dbd4-44b6-9557-0419f35de279",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "cb4bbfc3-a953-47e1-ac76-37515eb178f9"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T06:46:12.035Z",
+      "ended_at": "2026-11-29T06:46:13.706Z",
+      "last_observed_at": "2026-11-29T06:46:13.706Z"
+    },
+    {
+      "id": "7e302543-2667-498d-8f62-c335d75e33eb",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "cb4bbfc3-a953-47e1-ac76-37515eb178f9"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T06:46:13.706Z",
+      "ended_at": "2026-11-29T06:47:35.809Z",
+      "last_observed_at": "2026-11-29T06:47:35.809Z"
+    },
+    {
+      "id": "207b3bee-12f2-4964-be1c-e4bfae0950d3",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "2c018b38-b691-4048-afbd-2cb45cff7d38"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T06:47:35.874Z",
+      "ended_at": "2026-11-29T06:48:45.630Z",
+      "last_observed_at": "2026-11-29T06:48:45.630Z"
+    },
+    {
+      "id": "747ee21e-93be-49cd-a6e4-1f69f3cf902c",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "2c018b38-b691-4048-afbd-2cb45cff7d38"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T06:48:45.630Z",
+      "ended_at": "2026-11-29T06:48:45.996Z",
+      "last_observed_at": "2026-11-29T06:48:45.996Z"
+    },
+    {
+      "id": "d501bd11-5cb2-4920-be37-d31e24e1b420",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "2c018b38-b691-4048-afbd-2cb45cff7d38"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T06:48:45.996Z",
+      "ended_at": "2026-11-29T06:48:46.053Z",
+      "last_observed_at": "2026-11-29T06:48:46.053Z"
+    },
+    {
+      "id": "6651fcb6-1de6-4501-acef-a03ebc75fa13",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "2c018b38-b691-4048-afbd-2cb45cff7d38"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T06:48:46.053Z",
+      "ended_at": "2026-11-29T06:48:47.849Z",
+      "last_observed_at": "2026-11-29T06:48:47.849Z"
+    },
+    {
+      "id": "c7583dde-ac5c-40af-8fc8-3f05dcd2f2b7",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "2c018b38-b691-4048-afbd-2cb45cff7d38"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T06:48:47.849Z",
+      "ended_at": "2026-11-29T10:53:31.421Z",
+      "last_observed_at": "2026-11-29T10:53:31.421Z"
+    },
+    {
+      "id": "91a0170d-5721-443e-b14a-b5f4e987863b",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "2c018b38-b691-4048-afbd-2cb45cff7d38"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T10:53:31.421Z",
+      "ended_at": "2026-11-29T10:53:36.018Z",
+      "last_observed_at": "2026-11-29T10:53:36.018Z"
+    },
+    {
+      "id": "f47982c2-3371-4991-ae2c-00ba6beed581",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "2c018b38-b691-4048-afbd-2cb45cff7d38"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T10:53:36.018Z",
+      "ended_at": "2026-11-29T10:55:06.358Z",
+      "last_observed_at": "2026-11-29T10:55:06.358Z"
+    },
+    {
+      "id": "2b8e3d0b-ada3-439c-9adf-6351e469c8e0",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "2c018b38-b691-4048-afbd-2cb45cff7d38"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T10:55:06.358Z",
+      "ended_at": "2026-11-29T10:55:17.267Z",
+      "last_observed_at": "2026-11-29T10:55:17.267Z"
+    },
+    {
+      "id": "470ecff2-8a64-40a9-97d2-7b17baa6c08f",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "2c018b38-b691-4048-afbd-2cb45cff7d38"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T10:55:17.267Z",
+      "ended_at": "2026-11-29T10:55:45.178Z",
+      "last_observed_at": "2026-11-29T10:55:45.178Z"
+    },
+    {
+      "id": "87838edc-3a03-48c6-bbc8-6bcda71c427b",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting implement sign-off",
+      "started_at": "2026-11-29T10:55:45.312Z",
+      "ended_at": "2026-11-29T11:01:17.175Z",
+      "last_observed_at": "2026-11-29T11:01:17.175Z"
+    },
+    {
+      "id": "cce8d3d2-3847-42b8-bdf0-b5843f0e862b",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-29T11:01:17.175Z",
+      "ended_at": "2026-11-29T11:01:29.320Z",
+      "last_observed_at": "2026-11-29T11:01:29.320Z"
+    },
+    {
+      "id": "80ced4c2-c3fa-4201-be5d-c47c95900e30",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting implementation commits",
+      "started_at": "2026-11-29T11:01:29.320Z",
+      "ended_at": "2026-11-29T11:03:14.947Z",
+      "last_observed_at": "2026-11-29T11:03:14.947Z"
+    },
+    {
+      "id": "9ed2060b-7d52-44ee-a035-5b359c1987db",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T11:03:15.016Z",
+      "ended_at": "2026-11-29T11:03:47.005Z",
+      "last_observed_at": "2026-11-29T11:03:47.005Z"
+    },
+    {
+      "id": "e1cba165-c26a-4526-8a01-efadcbe5bdde",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T11:03:47.005Z",
+      "ended_at": "2026-11-29T11:04:02.478Z",
+      "last_observed_at": "2026-11-29T11:04:02.478Z"
+    },
+    {
+      "id": "b45dc30a-c9c3-4c12-bc0c-65e23b896aea",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T11:04:02.478Z",
+      "ended_at": "2026-11-29T11:04:02.997Z",
+      "last_observed_at": "2026-11-29T11:04:02.997Z"
+    },
+    {
+      "id": "b8a50dc5-89c3-4c4d-8f25-41e8928795f0",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T11:04:02.997Z",
+      "ended_at": "2026-11-29T11:04:08.497Z",
+      "last_observed_at": "2026-11-29T11:04:08.497Z"
+    },
+    {
+      "id": "19d50d85-f78b-413d-b985-2e894f77dc07",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T11:04:08.497Z",
+      "ended_at": "2026-11-29T11:04:09.006Z",
+      "last_observed_at": "2026-11-29T11:04:09.006Z"
+    },
+    {
+      "id": "daa52e93-d828-49a7-b3cd-c83b923bd897",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T11:04:09.006Z",
+      "ended_at": "2026-11-29T11:04:47.759Z",
+      "last_observed_at": "2026-11-29T11:04:47.759Z"
+    },
+    {
+      "id": "b0c886a6-c45f-4a64-99ed-3761ad5afec5",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T11:04:47.759Z",
+      "ended_at": "2026-11-29T11:08:18.418Z",
+      "last_observed_at": "2026-11-29T11:08:18.418Z"
+    },
+    {
+      "id": "c5115fb7-72ae-4621-a286-91c9f08f3da9",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T11:08:18.418Z",
+      "ended_at": "2026-11-29T11:10:15.579Z",
+      "last_observed_at": "2026-11-29T11:10:15.579Z"
+    },
+    {
+      "id": "f0c68e82-d39d-448b-b415-0a5b218c7ada",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T11:10:15.579Z",
+      "ended_at": "2026-11-29T11:20:08.011Z",
+      "last_observed_at": "2026-11-29T11:20:08.011Z"
+    },
+    {
+      "id": "c5d487c1-f6b5-49ef-acb7-2d746188096a",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T11:20:08.011Z",
+      "ended_at": "2026-11-29T11:20:17.408Z",
+      "last_observed_at": "2026-11-29T11:20:17.408Z"
+    },
+    {
+      "id": "f5b6610f-4081-4359-9073-34230d215412",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T11:20:17.408Z",
+      "ended_at": "2026-11-29T11:21:13.970Z",
+      "last_observed_at": "2026-11-29T11:21:13.970Z"
+    },
+    {
+      "id": "72d4afe7-71ac-45b8-9567-e6e694562ee7",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting test sign-off",
+      "started_at": "2026-11-29T11:21:13.970Z",
+      "ended_at": "2026-11-29T11:22:15.362Z",
+      "last_observed_at": "2026-11-29T11:22:15.362Z"
+    },
+    {
+      "id": "a53daeab-5f7d-4108-b5fd-fac39719bbc9",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-29T11:22:15.362Z",
+      "ended_at": "2026-11-29T11:22:15.658Z",
+      "last_observed_at": "2026-11-29T11:22:15.658Z"
+    },
+    {
+      "id": "02228718-9433-476c-aa15-5d4de642eb48",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting Test commits",
+      "started_at": "2026-11-29T11:22:15.658Z",
+      "ended_at": "2026-11-29T11:23:30.659Z",
+      "last_observed_at": "2026-11-29T11:23:30.659Z"
+    },
+    {
+      "id": "b0f4f9a8-fb8d-4060-8406-4bfacb201f26",
+      "stage_id": "document",
+      "stage_attempt_id": "232a905a-221d-459c-b445-4a273efa9505",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-29T11:23:30.732Z",
+      "ended_at": "2026-11-29T13:31:46.530Z",
+      "last_observed_at": "2026-11-29T13:31:46.530Z"
+    },
+    {
+      "id": "43972f14-e3be-4360-8e90-b202bce5e830",
+      "stage_id": "document",
+      "stage_attempt_id": "232a905a-221d-459c-b445-4a273efa9505",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T13:31:46.530Z",
+      "ended_at": "2026-11-29T13:31:46.603Z",
+      "last_observed_at": "2026-11-29T13:31:46.603Z"
+    },
+    {
+      "id": "f5ad5ceb-b0b4-4fb4-a91f-173ff1cda8e8",
+      "stage_id": "document",
+      "stage_attempt_id": "232a905a-221d-459c-b445-4a273efa9505",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-29T13:31:46.603Z",
+      "ended_at": "2026-11-29T13:31:46.668Z",
+      "last_observed_at": "2026-11-29T13:31:46.668Z"
+    },
+    {
+      "id": "26424b81-a2ed-4835-90ce-4e7d93107007",
+      "stage_id": "document",
+      "stage_attempt_id": "232a905a-221d-459c-b445-4a273efa9505",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T13:31:46.668Z",
+      "ended_at": "2026-11-29T13:31:46.770Z",
+      "last_observed_at": "2026-11-29T13:31:46.770Z"
+    },
+    {
+      "id": "b77cad22-e2de-4bf8-bf8b-b6cbd169b307",
+      "stage_id": "document",
+      "stage_attempt_id": "232a905a-221d-459c-b445-4a273efa9505",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-29T13:31:46.770Z",
+      "ended_at": "2026-11-29T13:35:33.202Z",
+      "last_observed_at": "2026-11-29T13:35:33.202Z"
+    },
+    {
+      "id": "07b76efa-71e6-4619-8d78-61f648039a44",
+      "stage_id": "document",
+      "stage_attempt_id": "232a905a-221d-459c-b445-4a273efa9505",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T13:35:33.202Z",
+      "ended_at": "2026-11-29T13:35:33.274Z",
+      "last_observed_at": "2026-11-29T13:35:33.274Z"
+    },
+    {
+      "id": "0c24d75e-648e-485b-b31a-45993b958dc8",
+      "stage_id": "document",
+      "stage_attempt_id": "232a905a-221d-459c-b445-4a273efa9505",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-29T13:35:33.274Z",
+      "ended_at": "2026-11-29T13:35:55.185Z",
+      "last_observed_at": "2026-11-29T13:35:55.185Z"
+    },
+    {
+      "id": "4563228b-e7ad-428d-b855-17e83294c62e",
+      "stage_id": "document",
+      "stage_attempt_id": "232a905a-221d-459c-b445-4a273efa9505",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting document sign-off",
+      "started_at": "2026-11-29T13:35:55.185Z",
+      "ended_at": "2026-11-29T16:23:48.019Z",
+      "last_observed_at": "2026-11-29T16:23:48.019Z"
+    },
+    {
+      "id": "ccf0c275-51ae-4587-af53-435bb586a26e",
+      "stage_id": "document",
+      "stage_attempt_id": "232a905a-221d-459c-b445-4a273efa9505",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-29T16:23:48.019Z",
+      "ended_at": "2026-11-29T16:23:49.587Z",
+      "last_observed_at": "2026-11-29T16:23:49.587Z"
+    },
+    {
+      "id": "6a5c801f-e484-4500-8a28-e3460b645a21",
+      "stage_id": "document",
+      "stage_attempt_id": "232a905a-221d-459c-b445-4a273efa9505",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting Documentation commits",
+      "started_at": "2026-11-29T16:23:49.587Z",
+      "ended_at": "2026-11-29T16:30:56.578Z",
+      "last_observed_at": "2026-11-29T16:30:56.578Z"
+    },
+    {
+      "id": "5f03ddfd-75f3-4d33-8765-f87f658855da",
+      "stage_id": "completion",
+      "stage_attempt_id": "4a35d424-e8d8-4669-aacc-fbe5b21bea4f",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-29T16:30:56.641Z",
+      "ended_at": "2026-11-29T16:32:27.778Z",
+      "last_observed_at": "2026-11-29T16:32:27.778Z"
+    },
+    {
+      "id": "9410ada2-bd96-43fa-a191-51ab1bb70057",
+      "stage_id": "completion",
+      "stage_attempt_id": "4a35d424-e8d8-4669-aacc-fbe5b21bea4f",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T16:32:27.778Z",
+      "ended_at": "2026-11-29T16:32:27.846Z",
+      "last_observed_at": "2026-11-29T16:32:27.846Z"
+    },
+    {
+      "id": "35f99d50-e83b-4068-8cf5-d409e263a1c9",
+      "stage_id": "completion",
+      "stage_attempt_id": "4a35d424-e8d8-4669-aacc-fbe5b21bea4f",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-29T16:32:27.846Z",
+      "ended_at": "2026-11-29T16:32:27.906Z",
+      "last_observed_at": "2026-11-29T16:32:27.906Z"
+    },
+    {
+      "id": "5d5be777-293a-47b4-a475-fa206b15b7ac",
+      "stage_id": "completion",
+      "stage_attempt_id": "4a35d424-e8d8-4669-aacc-fbe5b21bea4f",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T16:32:27.906Z",
+      "ended_at": "2026-11-29T16:32:28.007Z",
+      "last_observed_at": "2026-11-29T16:32:28.007Z"
+    },
+    {
+      "id": "fcba7833-9a10-4e14-b1f9-ea31c86cb678",
+      "stage_id": "completion",
+      "stage_attempt_id": "4a35d424-e8d8-4669-aacc-fbe5b21bea4f",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-29T16:32:28.007Z",
+      "ended_at": "2026-11-29T16:32:33.973Z",
+      "last_observed_at": "2026-11-29T16:32:33.973Z"
+    },
+    {
+      "id": "2b036ada-8ffc-40f4-95b2-c5d4bafb0c8a",
+      "stage_id": "completion",
+      "stage_attempt_id": "4a35d424-e8d8-4669-aacc-fbe5b21bea4f",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting completion sign-off",
+      "started_at": "2026-11-29T16:32:33.973Z",
+      "ended_at": "2026-11-29T16:38:44.520Z",
+      "last_observed_at": "2026-11-29T16:38:44.520Z"
+    },
+    {
+      "id": "bd769c52-3e31-46dd-92cb-d687aa7566f4",
+      "stage_id": "completion",
+      "stage_attempt_id": "4a35d424-e8d8-4669-aacc-fbe5b21bea4f",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-29T16:38:44.520Z",
+      "ended_at": "2026-11-29T16:38:45.859Z",
+      "last_observed_at": "2026-11-29T16:38:45.859Z"
+    }
+  ],
+  "checks": [
+    {
+      "id": "8d819103-1bdc-41d4-b38d-381d64715b85",
+      "stage_id": "context",
+      "stage_attempt_id": "77957087-0925-42ac-af34-1bfa2420e8ea",
+      "step": null,
+      "name": "Context sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-11-28T08:22:43.914Z",
+      "ended_at": "2026-11-28T08:22:43.914Z",
+      "result": "passed",
+      "evidence_ref": "Developer approved Context: approve",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "d7e2092c-bc22-41cc-a174-6b78a83e1dc7",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "cefecc18-f023-4dab-93d9-45b385f128c7",
+      "step": null,
+      "name": "Ceremony sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-11-28T08:25:32.935Z",
+      "ended_at": "2026-11-28T08:25:32.935Z",
+      "result": "passed",
+      "evidence_ref": "Developer confirmed branch feat/tq-001-constraint-round-robin-scheduling",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "d7aca9f1-33dd-4243-a93d-c24e10082205",
+      "stage_id": "plan",
+      "stage_attempt_id": "c7602ab6-a55e-4a18-8a84-33b1dcc62daf",
+      "step": null,
+      "name": "Plan sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-11-28T09:33:02.574Z",
+      "ended_at": "2026-11-28T09:33:02.574Z",
+      "result": "passed",
+      "evidence_ref": "Developer approved the plan including RF-001 resolution: approve",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-01-backend-red-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "name": "Step 1 backend scheduling contracts red",
+      "kind": "test",
+      "started_at": "2026-11-28T09:40:46.253Z",
+      "ended_at": "2026-11-28T09:40:48.797Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for Step 1 backend scheduling contracts red",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-11-28T09:40:48.797Z"
+    },
+    {
+      "id": "step-01-web-red-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "name": "Step 1 Web scheduling state contracts red",
+      "kind": "test",
+      "started_at": "2026-11-28T09:41:16.115Z",
+      "ended_at": "2026-11-28T09:41:16.539Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for Step 1 Web scheduling state contracts red",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-11-28T09:41:16.539Z"
+    },
+    {
+      "id": "step-01-baseline-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "name": "Step 1 committed baseline regression suite",
+      "kind": "test",
+      "started_at": "2026-11-28T09:41:31.484Z",
+      "ended_at": "2026-11-28T09:41:34.537Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for Step 1 committed baseline regression suite",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-11-28T09:41:34.537Z"
+    },
+    {
+      "id": "2bfccd3c-7447-4ab0-b5c3-d79c0101e632",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "name": "Step 1 committed baseline regression suite",
+      "kind": "test",
+      "started_at": "2026-11-28T09:42:53.343Z",
+      "ended_at": "2026-11-28T09:42:53.343Z",
+      "result": "passed",
+      "evidence_ref": "Clean HEAD archive: MatchAssignmentTest and TournamentApiIntegrationTest passed 7 tests against PostgreSQL 17 Testcontainers after Docker access was granted.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-01-backend-red-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "name": "Step 1 backend scheduling contracts red after review",
+      "kind": "test",
+      "started_at": "2026-11-28T17:56:07.516Z",
+      "ended_at": "2026-11-28T17:56:12.856Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for Step 1 backend scheduling contracts red after review",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-11-28T17:56:12.856Z"
+    },
+    {
+      "id": "step-01-backend-red-run-03",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "name": "Step 1 backend scheduling contracts final red",
+      "kind": "test",
+      "started_at": "2026-11-28T17:56:47.845Z",
+      "ended_at": "2026-11-28T17:56:50.650Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for Step 1 backend scheduling contracts final red",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-11-28T17:56:50.650Z"
+    },
+    {
+      "id": "step-01-web-red-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "name": "Step 1 Web state contracts final red",
+      "kind": "test",
+      "started_at": "2026-11-28T17:56:56.122Z",
+      "ended_at": "2026-11-28T17:56:57.226Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for Step 1 Web state contracts final red",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-11-28T17:56:57.226Z"
+    },
+    {
+      "id": "step-01-backend-red-run-04",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "name": "Step 1 backend scheduling contracts red after final review fixes",
+      "kind": "test",
+      "started_at": "2026-11-28T18:00:08.957Z",
+      "ended_at": "2026-11-28T18:00:12.688Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for Step 1 backend scheduling contracts red after final review fixes",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-11-28T18:00:12.688Z"
+    },
+    {
+      "id": "1a57d2c7-38e9-45dc-a0b0-92f1a357ba45",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "name": "Step 1 expected-red contracts",
+      "kind": "acceptance",
+      "started_at": "2026-11-28T18:00:28.266Z",
+      "ended_at": "2026-11-28T18:00:28.266Z",
+      "result": "passed",
+      "evidence_ref": "Backend contracts compile-red only on absent scheduling production types/endpoints; Web contracts red only on absent state.ts; clean committed baseline passed 7/7 against PostgreSQL 17; third architecture review verdict go.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "c50dcef2-af5c-43ac-9a64-9e60f007b09b",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "name": "Step 1 backend scheduling contracts red",
+      "kind": "test",
+      "started_at": "2026-11-28T18:00:51.264Z",
+      "ended_at": "2026-11-28T18:00:51.264Z",
+      "result": "passed",
+      "evidence_ref": "Expected-red verification: javac failed on intentionally absent scheduling production types only.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "08d02d46-4553-4197-8f40-774550584a1a",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "name": "Step 1 backend scheduling contracts red after review",
+      "kind": "test",
+      "started_at": "2026-11-28T18:00:51.323Z",
+      "ended_at": "2026-11-28T18:00:51.323Z",
+      "result": "passed",
+      "evidence_ref": "Expected-red verification after review: missing production scheduling types only.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "ccab2a3b-2840-4a50-b411-7b6eb6e8193b",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "name": "Step 1 backend scheduling contracts final red",
+      "kind": "test",
+      "started_at": "2026-11-28T18:00:51.395Z",
+      "ended_at": "2026-11-28T18:00:51.395Z",
+      "result": "passed",
+      "evidence_ref": "Expected-red verification: contract sources parse and fail on absent production scheduling components.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "97751b0f-0100-4983-bb9b-1b65245fc724",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "name": "Step 1 backend scheduling contracts red after final review fixes",
+      "kind": "test",
+      "started_at": "2026-11-28T18:00:51.467Z",
+      "ended_at": "2026-11-28T18:00:51.467Z",
+      "result": "passed",
+      "evidence_ref": "Expected-red verification after final fixes: absent production scheduling components are the failure reason.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "89dc3774-293c-47fc-84c3-d30923120c14",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "name": "Step 1 Web scheduling state contracts red",
+      "kind": "test",
+      "started_at": "2026-11-28T18:00:51.534Z",
+      "ended_at": "2026-11-28T18:00:51.534Z",
+      "result": "passed",
+      "evidence_ref": "Expected-red verification: ERR_MODULE_NOT_FOUND for intentionally absent src/scheduling/state.ts.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "54eef99b-281c-4cc8-be0b-9ed78f46f402",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "293264c9-dd27-4983-b2d2-649f4c0d83a5"
+      },
+      "name": "Step 1 Web state contracts final red",
+      "kind": "test",
+      "started_at": "2026-11-28T18:00:51.607Z",
+      "ended_at": "2026-11-28T18:00:51.607Z",
+      "result": "passed",
+      "evidence_ref": "Expected-red verification after reload-failure case: only absent state.ts prevents execution.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-02-calibration-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "8a82ec0c-4c62-4e51-b609-a9108f0c4f90"
+      },
+      "name": "Step 2 isolated scheduling calibration",
+      "kind": "test",
+      "started_at": "2026-11-28T18:05:12.267Z",
+      "ended_at": "2026-11-28T18:05:20.264Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 2 isolated scheduling calibration",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-28T18:05:20.264Z"
+    },
+    {
+      "id": "step-02-main-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "8a82ec0c-4c62-4e51-b609-a9108f0c4f90"
+      },
+      "name": "Step 2 backend main sources compile",
+      "kind": "build",
+      "started_at": "2026-11-28T18:06:01.946Z",
+      "ended_at": "2026-11-28T18:06:05.319Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 2 backend main sources compile",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-28T18:06:05.319Z"
+    },
+    {
+      "id": "step-02-calibration-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "8a82ec0c-4c62-4e51-b609-a9108f0c4f90"
+      },
+      "name": "Step 2 corrected isolated scheduling calibration",
+      "kind": "test",
+      "started_at": "2026-11-28T18:24:51.742Z",
+      "ended_at": "2026-11-28T18:24:57.139Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for Step 2 corrected isolated scheduling calibration",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-11-28T18:24:57.139Z"
+    },
+    {
+      "id": "step-02-calibration-run-03",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "8a82ec0c-4c62-4e51-b609-a9108f0c4f90"
+      },
+      "name": "Step 2 corrected isolated scheduling calibration",
+      "kind": "test",
+      "started_at": "2026-11-28T18:25:17.639Z",
+      "ended_at": "2026-11-28T18:25:26.906Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 2 corrected isolated scheduling calibration",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-28T18:25:26.906Z"
+    },
+    {
+      "id": "step-02-checkpoint",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "8a82ec0c-4c62-4e51-b609-a9108f0c4f90"
+      },
+      "name": "Step 2 calibration checkpoint",
+      "kind": "acceptance",
+      "started_at": "2026-11-28T18:27:32.921Z",
+      "ended_at": "2026-11-28T18:27:32.921Z",
+      "result": "passed",
+      "evidence_ref": "Corrected reference-search corpus and direct PostgreSQL lock probe passed; main sources compiled; satellite architect review verdict go.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-03-main-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "name": "Step 3 backend main sources compile",
+      "kind": "build",
+      "started_at": "2026-11-28T18:30:51.507Z",
+      "ended_at": "2026-11-28T18:30:56.601Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 3 backend main sources compile",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-28T18:30:56.601Z"
+    },
+    {
+      "id": "step-03-domain-tests-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "name": "Step 3 fixture configuration and capacity contracts",
+      "kind": "test",
+      "started_at": "2026-11-28T18:31:34.986Z",
+      "ended_at": "2026-11-28T18:31:37.892Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 3 fixture configuration and capacity contracts",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-28T18:31:37.892Z"
+    },
+    {
+      "id": "step-03-main-build-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "name": "Step 3 backend main sources compile",
+      "kind": "build",
+      "started_at": "2026-11-28T18:32:21.097Z",
+      "ended_at": "2026-11-28T18:32:23.516Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 3 backend main sources compile",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-28T18:32:23.516Z"
+    },
+    {
+      "id": "step-03-domain-tests-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "name": "Step 3 fixture configuration and capacity contracts",
+      "kind": "test",
+      "started_at": "2026-11-28T18:32:23.572Z",
+      "ended_at": "2026-11-28T18:32:25.998Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 3 fixture configuration and capacity contracts",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-28T18:32:25.998Z"
+    },
+    {
+      "id": "step-03-main-build-run-03",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "name": "Step 3 backend main sources compile",
+      "kind": "build",
+      "started_at": "2026-11-28T18:34:11.191Z",
+      "ended_at": "2026-11-28T18:34:14.024Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 3 backend main sources compile",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-28T18:34:14.024Z"
+    },
+    {
+      "id": "step-03-domain-tests-run-03",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "name": "Step 3 fixture configuration and capacity contracts",
+      "kind": "test",
+      "started_at": "2026-11-28T18:34:14.080Z",
+      "ended_at": "2026-11-28T18:34:16.501Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 3 fixture configuration and capacity contracts",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-28T18:34:16.501Z"
+    },
+    {
+      "id": "step-03-checkpoint",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "c21e4272-2ad8-4219-a992-4819f3d6b872"
+      },
+      "name": "Step 3 domain checkpoint",
+      "kind": "acceptance",
+      "started_at": "2026-11-28T18:34:50.003Z",
+      "ended_at": "2026-11-28T18:34:50.003Z",
+      "result": "passed",
+      "evidence_ref": "Main build passed; 34 selected domain contracts passed; repeated satellite architect review verdict go.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-04-main-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "829a723d-6b00-4c95-b8b1-a2ffbf612d58"
+      },
+      "name": "Step 4 backend main sources compile",
+      "kind": "build",
+      "started_at": "2026-11-28T18:53:52.566Z",
+      "ended_at": "2026-11-28T18:53:55.351Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 4 backend main sources compile",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-28T18:53:55.351Z"
+    },
+    {
+      "id": "step-04-generator-tests-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "829a723d-6b00-4c95-b8b1-a2ffbf612d58"
+      },
+      "name": "Step 4 deterministic CSP and frozen calibration contracts",
+      "kind": "test",
+      "started_at": "2026-11-29T04:00:26.302Z",
+      "ended_at": "2026-11-29T04:02:50.962Z",
+      "result": "cancelled",
+      "evidence_ref": "Command exit recorded for Step 4 deterministic CSP and frozen calibration contracts",
+      "source": "command",
+      "exit_code": 130,
+      "signal": "SIGINT",
+      "last_observed_at": "2026-11-29T04:02:50.962Z"
+    },
+    {
+      "id": "step-04-generator-tests-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "829a723d-6b00-4c95-b8b1-a2ffbf612d58"
+      },
+      "name": "Step 4 deterministic CSP and frozen calibration contracts",
+      "kind": "test",
+      "started_at": "2026-11-29T04:05:06.343Z",
+      "ended_at": "2026-11-29T04:05:15.034Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 4 deterministic CSP and frozen calibration contracts",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T04:05:15.034Z"
+    },
+    {
+      "id": "step-04-checkpoint",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "829a723d-6b00-4c95-b8b1-a2ffbf612d58"
+      },
+      "name": "Step 4 deterministic CSP checkpoint",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T04:07:39.710Z",
+      "ended_at": "2026-11-29T04:07:39.710Z",
+      "result": "passed",
+      "evidence_ref": "Main build passed; 9 generator/reference/production calibration contracts passed with frozen outcomes and attempt counts; satellite architect review verdict go.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-05-main-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "name": "Step 5 backend main sources compile",
+      "kind": "build",
+      "started_at": "2026-11-29T04:09:40.693Z",
+      "ended_at": "2026-11-29T04:09:46.367Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 5 backend main sources compile",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T04:09:46.367Z"
+    },
+    {
+      "id": "step-05-validator-tests-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "name": "Step 5 independent validator and failure contracts",
+      "kind": "test",
+      "started_at": "2026-11-29T04:09:54.608Z",
+      "ended_at": "2026-11-29T04:09:57.502Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 5 independent validator and failure contracts",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T04:09:57.502Z"
+    },
+    {
+      "id": "step-05-main-build-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "name": "Step 5 backend main sources compile",
+      "kind": "build",
+      "started_at": "2026-11-29T04:10:41.734Z",
+      "ended_at": "2026-11-29T04:10:44.238Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 5 backend main sources compile",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T04:10:44.238Z"
+    },
+    {
+      "id": "step-05-validator-tests-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "name": "Step 5 independent validator and failure contracts",
+      "kind": "test",
+      "started_at": "2026-11-29T04:10:44.295Z",
+      "ended_at": "2026-11-29T04:10:48.321Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 5 independent validator and failure contracts",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T04:10:48.321Z"
+    },
+    {
+      "id": "step-05-main-build-run-03",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "name": "Step 5 backend main sources compile",
+      "kind": "build",
+      "started_at": "2026-11-29T04:15:24.512Z",
+      "ended_at": "2026-11-29T04:15:27.877Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 5 backend main sources compile",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T04:15:27.877Z"
+    },
+    {
+      "id": "step-05-validator-tests-run-03",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "name": "Step 5 independent validator and failure contracts",
+      "kind": "test",
+      "started_at": "2026-11-29T04:15:27.932Z",
+      "ended_at": "2026-11-29T04:15:32.058Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 5 independent validator and failure contracts",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T04:15:32.058Z"
+    },
+    {
+      "id": "step-05-checkpoint",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-05",
+        "attempt_id": "5b645372-c4e7-4e8c-b3a9-2cc6aa091541"
+      },
+      "name": "Step 5 independent validator checkpoint",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T04:16:20.063Z",
+      "ended_at": "2026-11-29T04:16:20.063Z",
+      "result": "passed",
+      "evidence_ref": "Main build passed; 25 validator/failure contracts passed including maximum and malformed permutations; repeated satellite architect review verdict go.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-06-main-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "name": "Step 6 backend main sources compile",
+      "kind": "build",
+      "started_at": "2026-11-29T04:17:46.318Z",
+      "ended_at": "2026-11-29T04:17:49.716Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 6 backend main sources compile",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T04:17:49.716Z"
+    },
+    {
+      "id": "step-06-preview-integration-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "name": "Step 6 read-only preview integration contracts",
+      "kind": "test",
+      "started_at": "2026-11-29T04:18:57.218Z",
+      "ended_at": "2026-11-29T04:19:06.184Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 6 read-only preview integration contracts",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T04:19:06.184Z"
+    },
+    {
+      "id": "step-06-main-build-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "name": "Step 6 backend main sources compile",
+      "kind": "build",
+      "started_at": "2026-11-29T04:22:01.789Z",
+      "ended_at": "2026-11-29T04:22:05.180Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 6 backend main sources compile",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T04:22:05.180Z"
+    },
+    {
+      "id": "step-06-preview-unit-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "name": "Step 6 deterministic preview failure contracts",
+      "kind": "test",
+      "started_at": "2026-11-29T04:22:05.237Z",
+      "ended_at": "2026-11-29T04:22:28.970Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for Step 6 deterministic preview failure contracts",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-11-29T04:22:28.970Z"
+    },
+    {
+      "id": "step-06-preview-unit-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "name": "Step 6 deterministic preview failure contracts",
+      "kind": "test",
+      "started_at": "2026-11-29T04:35:53.572Z",
+      "ended_at": "2026-11-29T04:35:57.171Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 6 deterministic preview failure contracts",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T04:35:57.171Z"
+    },
+    {
+      "id": "step-06-preview-integration-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "name": "Step 6 read-only preview integration contracts",
+      "kind": "test",
+      "started_at": "2026-11-29T04:36:11.276Z",
+      "ended_at": "2026-11-29T04:36:18.867Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for Step 6 read-only preview integration contracts",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-11-29T04:36:18.867Z"
+    },
+    {
+      "id": "step-06-main-build-run-03",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "name": "Step 6 backend main sources compile",
+      "kind": "build",
+      "started_at": "2026-11-29T05:13:58.365Z",
+      "ended_at": "2026-11-29T05:14:03.954Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 6 backend main sources compile",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T05:14:03.954Z"
+    },
+    {
+      "id": "step-06-preview-integration-run-03",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "name": "Step 6 read-only preview integration contracts",
+      "kind": "test",
+      "started_at": "2026-11-29T05:14:04.011Z",
+      "ended_at": "2026-11-29T05:14:14.778Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 6 read-only preview integration contracts",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T05:14:14.778Z"
+    },
+    {
+      "id": "step-06-checkpoint",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-06",
+        "attempt_id": "14c9f96a-f2f5-4958-ab44-416a59fe7fa0"
+      },
+      "name": "Step 6 read-only preview checkpoint",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T05:15:09.119Z",
+      "ended_at": "2026-11-29T05:15:09.119Z",
+      "result": "passed",
+      "evidence_ref": "Main build, 4 deterministic failure tests, and 3 PostgreSQL integration tests passed; repeated satellite architect review verdict go.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-07-main-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "name": "Step 7 backend main sources compile",
+      "kind": "build",
+      "started_at": "2026-11-29T05:16:16.003Z",
+      "ended_at": "2026-11-29T05:16:19.298Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 7 backend main sources compile",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T05:16:19.298Z"
+    },
+    {
+      "id": "step-07-error-contracts-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "name": "Step 7 scheduling Problem Details contracts",
+      "kind": "test",
+      "started_at": "2026-11-29T05:16:32.493Z",
+      "ended_at": "2026-11-29T05:16:35.871Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 7 scheduling Problem Details contracts",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T05:16:35.871Z"
+    },
+    {
+      "id": "step-07-preview-api-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "name": "Step 7 preview REST integration contracts",
+      "kind": "test",
+      "started_at": "2026-11-29T05:16:50.166Z",
+      "ended_at": "2026-11-29T05:16:56.436Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 7 preview REST integration contracts",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T05:16:56.436Z"
+    },
+    {
+      "id": "step-07-main-build-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "name": "Step 7 backend main sources compile",
+      "kind": "build",
+      "started_at": "2026-11-29T05:19:08.014Z",
+      "ended_at": "2026-11-29T05:19:11.031Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 7 backend main sources compile",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T05:19:11.031Z"
+    },
+    {
+      "id": "step-07-error-contracts-run-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "name": "Step 7 scheduling Problem Details contracts",
+      "kind": "test",
+      "started_at": "2026-11-29T05:19:11.091Z",
+      "ended_at": "2026-11-29T05:19:14.440Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 7 scheduling Problem Details contracts",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T05:19:14.440Z"
+    },
+    {
+      "id": "step-07-checkpoint",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-07",
+        "attempt_id": "41a75340-20c1-48b0-91b2-d1f52324bb9f"
+      },
+      "name": "Step 7 preview REST checkpoint",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T05:19:59.538Z",
+      "ended_at": "2026-11-29T05:19:59.538Z",
+      "result": "passed",
+      "evidence_ref": "Main build, 6 scheduling Problem Details MVC contracts, and 4 PostgreSQL preview API contracts passed; repeated satellite architect review verdict go.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-08-lock-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "b2b57d8f-f851-4c7e-819a-1394f9b1c8d6"
+      },
+      "name": "Step 8 shared tournament lock compile",
+      "kind": "build",
+      "started_at": "2026-11-29T05:21:12.598Z",
+      "ended_at": "2026-11-29T05:21:15.994Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 8 shared tournament lock compile",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T05:21:15.994Z"
+    },
+    {
+      "id": "step-08-backend-tests-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "b2b57d8f-f851-4c7e-819a-1394f9b1c8d6"
+      },
+      "name": "Step 8 backend suite",
+      "kind": "test",
+      "started_at": "2026-11-29T05:54:03.533Z",
+      "ended_at": "2026-11-29T05:54:36.807Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for Step 8 backend suite",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-11-29T05:54:36.807Z"
+    },
+    {
+      "id": "step-08-backend-tests-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "b2b57d8f-f851-4c7e-819a-1394f9b1c8d6"
+      },
+      "name": "Step 8 backend suite",
+      "kind": "test",
+      "started_at": "2026-11-29T06:41:50.105Z",
+      "ended_at": "2026-11-29T06:42:21.996Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 8 backend suite",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T06:42:21.996Z"
+    },
+    {
+      "id": "step-08-backend-tests-03",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "b2b57d8f-f851-4c7e-819a-1394f9b1c8d6"
+      },
+      "name": "Step 8 backend suite",
+      "kind": "test",
+      "started_at": "2026-11-29T06:43:12.092Z",
+      "ended_at": "2026-11-29T06:43:41.825Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 8 backend suite",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T06:43:41.825Z"
+    },
+    {
+      "id": "step-08-checkpoint",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-08",
+        "attempt_id": "b2b57d8f-f851-4c7e-819a-1394f9b1c8d6"
+      },
+      "name": "Step 8 atomic persistence checkpoint",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T06:45:16.032Z",
+      "ended_at": "2026-11-29T06:45:16.032Z",
+      "result": "passed",
+      "evidence_ref": "Full Java 21 Maven suite passed 107 tests, including PostgreSQL concurrency, timeout, deadlock, rollback at commit and full 66-match save. Independent review: go.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-09-frontend-tests-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "cb4bbfc3-a953-47e1-ac76-37515eb178f9"
+      },
+      "name": "Step 9 frontend state",
+      "kind": "test",
+      "started_at": "2026-11-29T06:46:11.653Z",
+      "ended_at": "2026-11-29T06:46:11.976Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 9 frontend state",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T06:46:11.976Z"
+    },
+    {
+      "id": "step-09-frontend-build-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-09",
+        "attempt_id": "cb4bbfc3-a953-47e1-ac76-37515eb178f9"
+      },
+      "name": "Step 9 frontend build",
+      "kind": "build",
+      "started_at": "2026-11-29T06:46:12.035Z",
+      "ended_at": "2026-11-29T06:46:13.706Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 9 frontend build",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T06:46:13.706Z"
+    },
+    {
+      "id": "step-10-frontend-tests-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "2c018b38-b691-4048-afbd-2cb45cff7d38"
+      },
+      "name": "Step 10 frontend state",
+      "kind": "test",
+      "started_at": "2026-11-29T06:48:45.630Z",
+      "ended_at": "2026-11-29T06:48:45.996Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 10 frontend state",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T06:48:45.996Z"
+    },
+    {
+      "id": "step-10-frontend-build-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "2c018b38-b691-4048-afbd-2cb45cff7d38"
+      },
+      "name": "Step 10 frontend build",
+      "kind": "build",
+      "started_at": "2026-11-29T06:48:46.053Z",
+      "ended_at": "2026-11-29T06:48:47.849Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 10 frontend build",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T06:48:47.849Z"
+    },
+    {
+      "id": "step-10-frontend-build-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "2c018b38-b691-4048-afbd-2cb45cff7d38"
+      },
+      "name": "Step 10 frontend build",
+      "kind": "build",
+      "started_at": "2026-11-29T10:53:31.421Z",
+      "ended_at": "2026-11-29T10:53:36.018Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 10 frontend build",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T10:53:36.018Z"
+    },
+    {
+      "id": "step-10-browser-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": {
+        "id": "step-10",
+        "attempt_id": "2c018b38-b691-4048-afbd-2cb45cff7d38"
+      },
+      "name": "Step 10 Compose browser flow",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T10:55:06.358Z",
+      "ended_at": "2026-11-29T10:55:17.267Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Step 10 Compose browser flow",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T10:55:17.267Z"
+    },
+    {
+      "id": "implement-signoff-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "d7599294-93b8-4e33-84ab-a463c0ee2620",
+      "step": null,
+      "name": "Implement sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:01:17.231Z",
+      "ended_at": "2026-11-29T11:01:17.231Z",
+      "result": "passed",
+      "evidence_ref": "Approved",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-backend-01",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "Full Java 21 Maven suite",
+      "kind": "test",
+      "started_at": "2026-11-29T11:03:15.085Z",
+      "ended_at": "2026-11-29T11:03:47.005Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Full Java 21 Maven suite",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T11:03:47.005Z"
+    },
+    {
+      "id": "test-web-ci-01",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "Frontend npm ci",
+      "kind": "build",
+      "started_at": "2026-11-29T11:03:57.196Z",
+      "ended_at": "2026-11-29T11:04:02.478Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Frontend npm ci",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T11:04:02.478Z"
+    },
+    {
+      "id": "test-web-unit-01",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "Frontend state suite",
+      "kind": "test",
+      "started_at": "2026-11-29T11:04:02.540Z",
+      "ended_at": "2026-11-29T11:04:02.997Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Frontend state suite",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T11:04:02.997Z"
+    },
+    {
+      "id": "test-web-build-01",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "Frontend production build and typecheck",
+      "kind": "build",
+      "started_at": "2026-11-29T11:04:03.055Z",
+      "ended_at": "2026-11-29T11:04:08.497Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Frontend production build and typecheck",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T11:04:08.497Z"
+    },
+    {
+      "id": "test-compose-config-01",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "Docker Compose configuration",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:04:08.576Z",
+      "ended_at": "2026-11-29T11:04:09.006Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Docker Compose configuration",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T11:04:09.006Z"
+    },
+    {
+      "id": "test-compose-up-01",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "Docker Compose rebuild and startup",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:04:39.912Z",
+      "ended_at": "2026-11-29T11:04:47.759Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Docker Compose rebuild and startup",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T11:04:47.759Z"
+    },
+    {
+      "id": "test-backend-02",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "Full Java 21 Maven suite",
+      "kind": "test",
+      "started_at": "2026-11-29T11:07:46.186Z",
+      "ended_at": "2026-11-29T11:08:18.418Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Full Java 21 Maven suite",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T11:08:18.418Z"
+    },
+    {
+      "id": "test-backend-03",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "Full Java 21 Maven suite",
+      "kind": "test",
+      "started_at": "2026-11-29T11:09:45.675Z",
+      "ended_at": "2026-11-29T11:10:15.579Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Full Java 21 Maven suite",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T11:10:15.579Z"
+    },
+    {
+      "id": "test-compose-up-02",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "Docker Compose rebuild and startup",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:19:52.259Z",
+      "ended_at": "2026-11-29T11:20:08.011Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Docker Compose rebuild and startup",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T11:20:08.011Z"
+    },
+    {
+      "id": "test-browser-01",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "Schedule browser flow on Compose",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:20:08.085Z",
+      "ended_at": "2026-11-29T11:20:17.408Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Schedule browser flow on Compose",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T11:20:17.408Z"
+    },
+    {
+      "id": "test-ac-01",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-1",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:05.111Z",
+      "ended_at": "2026-11-29T11:21:05.111Z",
+      "result": "passed",
+      "evidence_ref": "RoundRobinFixturesTest checks every team count from 2 through 12, unique pairs and hidden byes.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-02",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-2",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:05.185Z",
+      "ended_at": "2026-11-29T11:21:05.185Z",
+      "result": "passed",
+      "evidence_ref": "ConstraintScheduleGeneratorTest compares the canonical proposal serialized twice under the same input.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-03",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-3",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:05.260Z",
+      "ended_at": "2026-11-29T11:21:05.260Z",
+      "result": "passed",
+      "evidence_ref": "ConstraintScheduleGeneratorTest checks playing windows, field gaps and minimum end-to-start rest.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-04",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-4",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:05.332Z",
+      "ended_at": "2026-11-29T11:21:05.332Z",
+      "result": "passed",
+      "evidence_ref": "ScheduleValidatorTest checks adversarial insertion order, predecessor and successor conflicts and canonical reports.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-05",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-5",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:05.406Z",
+      "ended_at": "2026-11-29T11:21:05.406Z",
+      "result": "passed",
+      "evidence_ref": "SchedulingConfigurationTest, RoundRobinFixturesTest, generator caps and MockMvc cover invalid inputs before search.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-06",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-6",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:05.478Z",
+      "ended_at": "2026-11-29T11:21:05.478Z",
+      "result": "passed",
+      "evidence_ref": "ScheduleCapacityTest checks the summed necessary bound, and the API returns the dedicated insufficient capacity outcome.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-07",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-7",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:05.550Z",
+      "ended_at": "2026-11-29T11:21:05.550Z",
+      "result": "passed",
+      "evidence_ref": "ConstraintScheduleGeneratorTest distinguishes full search, deterministic limits and safety interruption during MRV scans.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-08",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-8",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:05.625Z",
+      "ended_at": "2026-11-29T11:21:05.625Z",
+      "result": "passed",
+      "evidence_ref": "ScheduleValidatorTest covers 13 violation codes, byte-equivalent permutations and 66 matches. PostgreSQL precision round trip independently revalidates.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-09",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-9",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:05.699Z",
+      "ended_at": "2026-11-29T11:21:05.699Z",
+      "result": "passed",
+      "evidence_ref": "Preview integration checks canonical team/configuration response, ID-free proposals, valid report and zero rows.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-10",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-10",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:05.767Z",
+      "ended_at": "2026-11-29T11:21:05.767Z",
+      "result": "passed",
+      "evidence_ref": "GeneratedScheduleApiIntegrationTest and preview service integration reject an existing schedule with MATCH_SCHEDULE_EXISTS.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-11",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-11",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:05.841Z",
+      "ended_at": "2026-11-29T11:21:05.841Z",
+      "result": "passed",
+      "evidence_ref": "GeneratedScheduleApiIntegrationTest verifies atomic success, chronological persisted IDs and the 66-row maximum.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-12",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-12",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:05.912Z",
+      "ended_at": "2026-11-29T11:21:05.912Z",
+      "result": "passed",
+      "evidence_ref": "GeneratedScheduleApiIntegrationTest verifies altered/stale submissions, flush failure and deferred commit rollback.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-13",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-13",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:05.984Z",
+      "ended_at": "2026-11-29T11:21:05.984Z",
+      "result": "passed",
+      "evidence_ref": "ScheduleConcurrencyIntegrationTest verifies generated-save contention, each manual/registration order, timeout and deadlock under PostgreSQL. RF-001 covers compatible writes.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-14",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-14",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:06.059Z",
+      "ended_at": "2026-11-29T11:21:06.059Z",
+      "result": "passed",
+      "evidence_ref": "MockMvc and PostgreSQL verify scheduling 400, 409, 422 and 500 codes, sparse ordered violations and sanitized details.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-15",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-15",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:06.130Z",
+      "ended_at": "2026-11-29T11:21:06.130Z",
+      "result": "passed",
+      "evidence_ref": "Node state tests and Chrome on Compose verify input editing, repeated violations, real stale-state conflict, blocked failed reload, retry and explicit save.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-16",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-16",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:06.204Z",
+      "ended_at": "2026-11-29T11:21:06.204Z",
+      "result": "passed",
+      "evidence_ref": "All seven baseline unit/integration cases remain green, including registration and manual scheduling.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-17",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-17",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:06.276Z",
+      "ended_at": "2026-11-29T11:21:06.276Z",
+      "result": "passed",
+      "evidence_ref": "Git diff confirms unchanged Maven dependencies, lockfile, Flyway migrations and Compose. The package manifest adds only a test command.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-18",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-18",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:06.348Z",
+      "ended_at": "2026-11-29T11:21:06.348Z",
+      "result": "passed",
+      "evidence_ref": "Versioned calibration record and production replay cover all limits, counts and the pass threshold. Production lock timing also passed.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-19",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "AC-19",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:21:06.419Z",
+      "ended_at": "2026-11-29T11:21:06.419Z",
+      "result": "passed",
+      "evidence_ref": "Full Java 21 tests, clean npm build and healthy Compose services passed real Chrome preview/save and persisted retrieval.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-signoff-01",
+      "stage_id": "test",
+      "stage_attempt_id": "d2131ec7-c602-44f6-8f8b-aec2c03395a6",
+      "step": null,
+      "name": "Test sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T11:22:15.418Z",
+      "ended_at": "2026-11-29T11:22:15.418Z",
+      "result": "passed",
+      "evidence_ref": "approved",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "document-links-01",
+      "stage_id": "document",
+      "stage_attempt_id": "232a905a-221d-459c-b445-4a273efa9505",
+      "step": null,
+      "name": "Changed documentation local links",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:31:46.530Z",
+      "ended_at": "2026-11-29T13:31:46.603Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Changed documentation local links",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T13:31:46.603Z"
+    },
+    {
+      "id": "document-graph-01",
+      "stage_id": "document",
+      "stage_attempt_id": "232a905a-221d-459c-b445-4a273efa9505",
+      "step": null,
+      "name": "Documentation graph structure",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:31:46.668Z",
+      "ended_at": "2026-11-29T13:31:46.770Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Documentation graph structure",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T13:31:46.770Z"
+    },
+    {
+      "id": "document-graph-02",
+      "stage_id": "document",
+      "stage_attempt_id": "232a905a-221d-459c-b445-4a273efa9505",
+      "step": null,
+      "name": "Documentation graph structure",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:35:33.202Z",
+      "ended_at": "2026-11-29T13:35:33.274Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Documentation graph structure",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T13:35:33.274Z"
+    },
+    {
+      "id": "document-consistency-01",
+      "stage_id": "document",
+      "stage_attempt_id": "232a905a-221d-459c-b445-4a273efa9505",
+      "step": null,
+      "name": "Independent documentation consistency review",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:35:54.975Z",
+      "ended_at": "2026-11-29T13:35:54.975Z",
+      "result": "passed",
+      "evidence_ref": "Independent architect audited all changed permanent docs and cleared both corrected source anchors.",
+      "source": "worker",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "document-signoff-01",
+      "stage_id": "document",
+      "stage_attempt_id": "232a905a-221d-459c-b445-4a273efa9505",
+      "step": null,
+      "name": "Document sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T16:23:48.076Z",
+      "ended_at": "2026-11-29T16:23:48.076Z",
+      "result": "passed",
+      "evidence_ref": "approve",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "completion-links-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "4a35d424-e8d8-4669-aacc-fbe5b21bea4f",
+      "step": null,
+      "name": "Archived implementation local links",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T16:32:27.778Z",
+      "ended_at": "2026-11-29T16:32:27.846Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Archived implementation local links",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T16:32:27.846Z"
+    },
+    {
+      "id": "completion-graph-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "4a35d424-e8d8-4669-aacc-fbe5b21bea4f",
+      "step": null,
+      "name": "Archived documentation graph",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T16:32:27.906Z",
+      "ended_at": "2026-11-29T16:32:28.007Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Archived documentation graph",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T16:32:28.007Z"
+    },
+    {
+      "id": "completion-signoff-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "4a35d424-e8d8-4669-aacc-fbe5b21bea4f",
+      "step": null,
+      "name": "Completion sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T16:38:44.577Z",
+      "ended_at": "2026-11-29T16:38:44.577Z",
+      "result": "passed",
+      "evidence_ref": "approve",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    }
+  ],
+  "usage_samples": [],
+  "metrics": {
+    "as_of": "2026-11-29T16:38:46.083Z",
+    "lead_time_seconds": null,
+    "cycle_time_seconds": 116386.15,
+    "observed_work_seconds": 96143.32600000002,
+    "observed_wait_seconds": 15221.806,
+    "open_work_seconds": 0,
+    "open_wait_seconds": 0,
+    "unclassified_seconds": 5021.076999999987,
+    "rework_seconds": 0,
+    "blocked_seconds": 0,
+    "approval_wait_seconds": 13274.969000000001,
+    "failed_checks": 11,
+    "first_pass_verification_rate": 0.6,
+    "human_reported_seconds": null,
+    "tokens": null,
+    "token_coverage": "unavailable"
+  },
+  "quality": {
+    "version": 1,
+    "as_of": "2026-11-29T16:38:46.080Z",
+    "source": "2-report.md",
+    "source_sha256": "6a27b0265b796d6accbcc0e0aaa89b10daf630e06283027630c36f0a6982b49f",
+    "findings": {
+      "total": 49,
+      "by_kind": {
+        "deviation": 5,
+        "bug": 17,
+        "design": 7,
+        "improve": 16,
+        "security": 1,
+        "performance": 0,
+        "docs": 3
+      },
+      "by_severity": {
+        "critical": 0,
+        "high": 15,
+        "medium": 27,
+        "low": 7,
+        "info": 0
+      },
+      "by_classification": {
+        "introduced": 45,
+        "pre-existing": 3,
+        "ruled-out": 1,
+        "advisory": 0
+      },
+      "by_resolution": {
+        "open": 0,
+        "fixed": 41,
+        "accepted": 2,
+        "tech-debt": 0,
+        "doc-updated": 6
+      },
+      "deviations_by_type": {
+        "contradiction": 3,
+        "extension": 0,
+        "omission": 2
+      },
+      "pr_review": {
+        "total": 6,
+        "by_kind": {
+          "deviation": 0,
+          "bug": 5,
+          "design": 0,
+          "improve": 1,
+          "security": 0,
+          "performance": 0,
+          "docs": 0
+        },
+        "by_severity": {
+          "critical": 0,
+          "high": 2,
+          "medium": 4,
+          "low": 0,
+          "info": 0
+        }
+      }
+    },
+    "tech_debt": {
+      "total": 0,
+      "ticketed": 0,
+      "unticketed": 0
+    },
+    "tests": {
+      "written": 114,
+      "passed": 121,
+      "failed": 0,
+      "skipped": 0,
+      "scopes": 2
+    },
+    "test_runs": {
+      "recorded": 42,
+      "failed": 11,
+      "errors": 0,
+      "interrupted": 1
+    },
+    "closure_issues": []
+  }
+}

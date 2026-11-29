@@ -5,6 +5,12 @@ const summary = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short'
 
 export const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
 
+export function formatScheduleInstant(value: string, zoneId: string) {
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: zoneId, dateStyle: 'medium', timeStyle: 'short',
+  }).format(new Date(value))
+}
+
 export function formatTime(value: string) {
   return clock.format(new Date(value))
 }

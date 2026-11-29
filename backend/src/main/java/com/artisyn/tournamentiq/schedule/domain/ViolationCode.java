@@ -1,0 +1,17 @@
+package com.artisyn.tournamentiq.schedule.domain;
+
+public enum ViolationCode {
+    UNKNOWN_TEAM,
+    UNKNOWN_FIELD,
+    SELF_MATCH,
+    INVALID_INTERVAL,
+    WRONG_DURATION,
+    OUTSIDE_PLAYING_WINDOW,
+    DUPLICATE_FIXTURE,
+    MISSING_FIXTURE,
+    UNEXPECTED_FIXTURE,
+    TEAM_OVERLAP,
+    TEAM_REST_VIOLATION,
+    FIELD_OVERLAP,
+    FIELD_TURNAROUND_VIOLATION
+}

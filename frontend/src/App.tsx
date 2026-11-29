@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { api, type MatchInput, type NamedResource, type TournamentWorkspace } from './api'
 import { EntryDialog, type EntryKind } from './components/EntryDialog'
 import { Directory, Schedule } from './components/WorkspaceViews'
+import { ScheduleGenerator } from './components/ScheduleGenerator'
 import { formatDateRange } from './dates'
 
 const sections = [
@@ -218,6 +219,19 @@ function App() {
                       </button>
                     ))}
                   </nav>
+                  {data.schedule.length === 0 && data.teams.length >= 2 && data.teams.length <= 12 && data.fields.length > 0 && (
+                    <div hidden={section !== 'schedule'}>
+                      <ScheduleGenerator key={active.id} tournamentId={active.id} teams={data.teams} fields={data.fields}
+                        onSaved={(matches) => {
+                          updateWorkspace(active.id, (items) => ({ ...items, schedule: matches }))
+                          setNotice('Schedule saved.')
+                        }}
+                        onReload={async (signal) => {
+                          const refreshed = await api.workspace(active.id, signal)
+                          if (!signal.aborted) updateWorkspace(active.id, () => refreshed)
+                        }} />
+                    </div>
+                  )}
                   {section === 'schedule' && <Schedule key={active.id} matches={data.schedule} fields={data.fields}
                     canAddMatch={data.teams.length >= 2 && data.fields.length > 0} onAdd={() => setEntry('match')} />}
                   {section === 'teams' && <Directory kind="team" items={data.teams} onAdd={() => setEntry('team')} />}
