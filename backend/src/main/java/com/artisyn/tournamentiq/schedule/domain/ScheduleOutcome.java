@@ -1,0 +1,12 @@
+package com.artisyn.tournamentiq.schedule.domain;
+
+public enum ScheduleOutcome {
+    SUCCESS,
+    INVALID_CONFIGURATION,
+    INSUFFICIENT_THEORETICAL_CAPACITY,
+    PROVEN_INFEASIBLE,
+    SEARCH_LIMIT_EXHAUSTED,
+    SCHEDULE_INVALID,
+    SCHEDULE_STATE_CONFLICT,
+    INTERNAL_FAILURE
+}

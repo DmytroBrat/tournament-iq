@@ -3,6 +3,7 @@ package com.artisyn.tournamentiq.team.application;
 import com.artisyn.tournamentiq.team.persistence.TeamEntity;
 import com.artisyn.tournamentiq.team.persistence.TeamRepository;
 import com.artisyn.tournamentiq.tournament.application.TournamentService;
+import com.artisyn.tournamentiq.tournament.application.TournamentLockService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,10 +15,12 @@ import java.util.UUID;
 public class TeamService {
     private final TeamRepository teams;
     private final TournamentService tournaments;
+    private final TournamentLockService tournamentLocks;
 
-    public TeamService(TeamRepository teams, TournamentService tournaments) {
+    public TeamService(TeamRepository teams, TournamentService tournaments, TournamentLockService tournamentLocks) {
         this.teams = teams;
         this.tournaments = tournaments;
+        this.tournamentLocks = tournamentLocks;
     }
 
     public List<TeamSummary> list(UUID tournamentId) {
@@ -29,7 +32,7 @@ public class TeamService {
 
     @Transactional
     public TeamSummary register(UUID tournamentId, String name) {
-        tournaments.requireExists(tournamentId);
+        tournamentLocks.lock(tournamentId);
         return TeamSummary.from(teams.save(new TeamEntity(tournamentId, name.strip())));
     }
 
