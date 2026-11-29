@@ -1,10 +1,11 @@
-//---
+---
+id: 3adca9ee
 type: Implementation Report
 title: TQ-001 Constraint-Based Round-Robin Schedule Generation Report
 description: Tracks implementation of deterministic round-robin schedule preview, validation and atomic persistence.
 tags: [implementation, scheduling, round-robin, constraints]
 generated: { by: process:dev-context, at: 2026-11-28T08:18:30Z }
-updated: { by: process:dev-context, at: 2026-11-28T08:18:30Z }
+updated: { by: process:dev-document, at: 2026-11-29T11:52:36Z }
 ---
 
 # TQ-001: Constraint-Based Round-Robin Schedule Generation — Report
@@ -16,23 +17,23 @@ updated: { by: process:dev-context, at: 2026-11-28T08:18:30Z }
 | PR | — |
 | Author | `dmytro.bratiushchenko-ext` |
 | Status | 🔄 In Progress |
-| Phase | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document 🔄 · 🏁 Completion ⏳ |
-| Handoff | Test approved. Documentation starts after the review fixes and test evidence are committed. |
+| Phase | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
+| Handoff | Documentation approved. Completion starts after the documentation commits are verified. |
 
 ## Progress
 
 | # | Step | Status | Notes | Test | Docs |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Tests: executable scheduling contracts | ✅ Done | JUnit/Testcontainers and dependency-free Node contracts established tests-first. | ✅ Java and Node contract suites |  |
-| 2 | Calibration: bounded policy and benchmark record | ✅ Done | Frozen execution and lock limits verified by corrected reference CSP and PostgreSQL probe. | ✅ Production replay and lock timeout |  |
-| 3 | API domain: normalization, fixtures, candidates, and capacity | ✅ Done | Pure deterministic finite-domain model with unsigned UUID order and named-zone validation. | ✅ Fixture, configuration and capacity suites |  |
-| 4 | API domain: deterministic bounded CSP placement | ✅ Done | Canonical MRV backtracking reproduces frozen outcomes and attempt counts. | ✅ Replay, end-to-start constraints and stop classification |  |
-| 5 | API domain: independent validation and failure model | ✅ Done | Complete canonical validator independently rebuilds fixtures and resource timelines. | ✅ 13 violations, permutations and precision |  |
-| 6 | API application: side-effect-free preview | ✅ Done | Read-only snapshot flow rejects existing schedules and independently validates generation. | ✅ Preview service and no-write checks |  |
-| 7 | API boundary: preview REST and Problem Details | ✅ Done | Preview-only REST contract with sparse violations and sanitized stable errors. | ✅ MockMvc and PostgreSQL API contracts |  |
-| 8 | API persistence: atomic save and tournament-first locking | ✅ Done | Six writer orderings, calibrated timeout, deadlock, rollback and 66-match save verified on PostgreSQL. | ✅ Nine PostgreSQL concurrency cases and atomic save |  |
-| 9 | Web boundary: typed preview/save client and errors | ✅ Done | Typed requests, ordered problem data and five passing state contracts. | ✅ Five Node state cases and typecheck |  |
-| 10 | Web application: configure, preview, and explicit save | ✅ Done | Compose browser flow covered preview, edit invalidation, conflict recovery, explicit save and mobile width. | ✅ Chrome on Compose |  |
+| 1 | Tests: executable scheduling contracts | ✅ Done | JUnit/Testcontainers and dependency-free Node contracts established tests-first. | ✅ Java and Node contract suites | — |
+| 2 | Calibration: bounded policy and benchmark record | ✅ Done | Frozen execution and lock limits verified by corrected reference CSP and PostgreSQL probe. | ✅ Production replay and lock timeout | ✅ |
+| 3 | API domain: normalization, fixtures, candidates, and capacity | ✅ Done | Pure deterministic finite-domain model with unsigned UUID order and named-zone validation. | ✅ Fixture, configuration and capacity suites | ✅ |
+| 4 | API domain: deterministic bounded CSP placement | ✅ Done | Canonical MRV backtracking reproduces frozen outcomes and attempt counts. | ✅ Replay, end-to-start constraints and stop classification | ✅ |
+| 5 | API domain: independent validation and failure model | ✅ Done | Complete canonical validator independently rebuilds fixtures and resource timelines. | ✅ 13 violations, permutations and precision | ✅ |
+| 6 | API application: side-effect-free preview | ✅ Done | Read-only snapshot flow rejects existing schedules and independently validates generation. | ✅ Preview service and no-write checks | ✅ |
+| 7 | API boundary: preview REST and Problem Details | ✅ Done | Preview-only REST contract with sparse violations and sanitized stable errors. | ✅ MockMvc and PostgreSQL API contracts | ✅ |
+| 8 | API persistence: atomic save and tournament-first locking | ✅ Done | Six writer orderings, calibrated timeout, deadlock, rollback and 66-match save verified on PostgreSQL. | ✅ Nine PostgreSQL concurrency cases and atomic save | ✅ |
+| 9 | Web boundary: typed preview/save client and errors | ✅ Done | Typed requests, ordered problem data and five passing state contracts. | ✅ Five Node state cases and typecheck | ✅ |
+| 10 | Web application: configure, preview, and explicit save | ✅ Done | Compose browser flow covered preview, edit invalidation, conflict recovery, explicit save and mobile width. | ✅ Chrome on Compose | ✅ |
 
 ## Delivery Summary
 
@@ -43,7 +44,7 @@ TournamentIQ now generates and independently validates deterministic round-robin
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 24h 28m 18s · Wait: 1h 11m 16s · Unclassified: 1h 23m 41s
+Observed work: 26h 40m 43s · Wait: 4h 0m 24s · Unclassified: 1h 23m 42s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -51,11 +52,11 @@ Observed work: 24h 28m 18s · Wait: 1h 11m 16s · Unclassified: 1h 23m 41s
 | ceremony | 2026-11-28T08:22:44.034Z | 2026-11-28T08:45:14.264Z | 22m 30s | 47s | 21m 43s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | plan | 2026-11-28T08:45:14.325Z | 2026-11-28T09:34:08.109Z | 48m 54s | 8m 45s | 40m 9s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | implement | 2026-11-28T09:34:08.179Z | 2026-11-29T11:03:14.947Z | 25h 29m 7s | 23h 58m 9s | 7m 17s | unavailable | unavailable | from_tracking_start | 1 | 11 | ⚠️ failed check |
-| test | 2026-11-29T11:03:15.016Z | unavailable | unavailable | 17m 59s | 1m 1s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| test | 2026-11-29T11:03:15.016Z | 2026-11-29T11:23:30.659Z | 20m 16s | 17m 59s | 2m 16s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| document | 2026-11-29T11:23:30.732Z | unavailable | unavailable | 2h 12m 24s | 2h 47m 53s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 
-Quality (recorded inventory): findings 43 · open 0 · PR findings 6 · critical 0 · debt 0 · tests written 114 · latest failed cases 0 · failed test runs 11. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 49 · open 0 · PR findings 6 · critical 0 · debt 0 · tests written 114 · latest failed cases 0 · failed test runs 11. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -63,7 +64,7 @@ Quality (recorded inventory): findings 43 · open 0 · PR findings 6 · critical
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 24h 28m 18s · Wait: 1h 11m 16s · Unclassified: 1h 23m 41s
+Observed work: 26h 40m 43s · Wait: 4h 0m 24s · Unclassified: 1h 23m 42s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -126,6 +127,12 @@ Observed work: 24h 28m 18s · Wait: 1h 11m 16s · Unclassified: 1h 23m 41s
 | RF-041 | test | pr-review | bug | — | medium | introduced | Unexpected preview failures return the baseline internal error code. | Component review of ApiErrors and AC-14. | fixed | — | An injected preview failure returns sanitized INTERNAL_FAILURE. MVC case passes. |
 | RF-042 | test | pr-review | bug | — | high | introduced | A deadline reached while scanning an MRV domain could be classified as an infeasibility proof. | Architecture review of ConstraintScheduleGenerator and AC-7. | fixed | — | Candidate scans poll the safety signal and stop before counting a candidate attempt. Generator tests pass. |
 | RF-043 | test | pr-review | improve | — | medium | introduced | PostgreSQL persistence lacked a sub-microsecond round-trip test. | Architecture review of persistence and AC-8/AC-11. | fixed | — | A sub-microsecond proposal is saved, reloaded at microsecond precision and independently validated. PostgreSQL integration passes. |
+| RF-044 | document | hld-audit | deviation | omission | medium | introduced | System Sizing still presents calibrated limits as pending. | Active v1 System Sizing and the versioned calibration record. | doc-updated | — | System Sizing records all seven limits with source and production replay evidence. |
+| RF-045 | document | hld-audit | deviation | contradiction | low | pre-existing | The manual flow diagram places scoped validation before the lock despite its governing prose. | v1 API manual flow and MatchService. | doc-updated | — | The v1 API diagram shows request validation, tournament lock acquisition, scoped lookups and write in the settled order. |
+| RF-046 | document | hld-audit | deviation | contradiction | low | introduced | The sizing page has only pre-feature transfer measurements. | Clean Test-stage Web build and v1 System Sizing. | doc-updated | — | System Sizing records the measured 2026-11-29 build with the 2026-11-27 baseline for comparison. |
+| RF-047 | document | hld-audit | deviation | omission | low | introduced | The sizing page link still points to the unarchived approved design. | v1 System Sizing and approved design location. | doc-updated | — | System Sizing points directly to the archived approved solution. The link resolves. |
+| RF-048 | document | doc-consistency | docs | — | low | pre-existing | The registration page's match-creation citation points to the read method. | Independent consistency audit and MatchService. | doc-updated | — | Citation now points to the create transaction. Independent recheck passed. |
+| RF-049 | document | doc-consistency | docs | — | low | pre-existing | The registration page's Problem Details citation points to an import. | Independent consistency audit and ApiErrors. | doc-updated | — | Citation now points to the REST advice class. Independent recheck passed. |
 
 ## Implementation Notes
 
@@ -213,8 +220,28 @@ All 19 criteria passed. The orchestrator ran the automated checks and browser fl
 
 ## Documentation
 
+The v1 HLD audit found four documentation discrepancies in the API diagram and System Sizing. The lock-first order follows the approved API prose. RF-001 remains the attributed decision for compatible serialized writers.
+
+The documentation writer landed the API pages and navigation. The orchestrator applied the same authoring rules to finish the remaining rows after the delegated run stalled. The graph index recorded source-to-destination edges for all nine changed HLD and LLD documents. Markdown link validation covered 16 files.
+
+Independent consistency review cleared the documentation after correcting two source anchors. The graph and findings ledger checks passed with zero open findings or tech debt.
+
 | Doc / section | Tier | Action | Why | Done |
 | --- | --- | --- | --- | --- |
+| README.md | App README | updated | Expose generated scheduling and how to try it locally. | ✅ |
+| backend/README.md | App README | updated | Point to the API component and local lock configuration. | ✅ |
+| frontend/README.md | App README | updated | Describe the preview/save workflow and state test command. | ✅ |
+| docs/System Architecture (LLD)/API/Generated Scheduling.md | LLD | new | Authoritative built component contract, bounds, validation and transaction flow. | ✅ |
+| docs/System Architecture (LLD)/API/00 Overview.md | LLD | updated | Show generated scheduling and link the component. | ✅ |
+| docs/System Architecture (LLD)/API/Manual Scheduling.md | LLD | updated | Describe the shared tournament lock on manual writes. | ✅ |
+| docs/System Architecture (LLD)/API/Tournament Registrations.md | LLD | updated | Describe the shared tournament lock on team and field writes. | ✅ |
+| docs/System Architecture (LLD)/API/index.md | LLD | updated | Index the new component. | ✅ |
+| docs/System Architecture (LLD)/README.md | LLD | updated | Expose the new component in the registry. | ✅ |
+| docs/README.md | Navigation | updated | Expose the component from the documentation home. | ✅ |
+| docs/System Architecture (LLD)/Web/Tournament Workspace.md | LLD | updated | Explain preview, save, editable inputs and conflict recovery. | ✅ |
+| docs/System Architecture (LLD)/PostgreSQL/Tournament Store.md | LLD | updated | Cover generated rows and tournament-row serialization. | ✅ |
+| docs/Target Architecture (HLD)/v1/Containers/API.md | HLD | updated | Align the legacy diagram to the settled lock sequence in prose and code. | ✅ |
+| docs/Target Architecture (HLD)/v1/System Sizing.md | HLD | updated | Fix archived design link and document calibrated limits and measured asset sizes. | ✅ |
 
 ## Efforts Spent
 

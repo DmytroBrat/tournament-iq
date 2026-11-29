@@ -1,10 +1,10 @@
 # TournamentIQ Web
 
-The React workspace provides tournament selection, team and field registration, manual match entry and schedule views.
+The React workspace provides tournament selection, team and football field registration, manual match entry, and generated match schedule preview and save.
 
 ## Local development
 
-Use Node.js 22.12+ and npm. Run `npm ci` and `npm run dev` here, then open `http://localhost:5173`. Vite proxies API requests to the backend on port 8080. See the [root README](../README.md) for the backend startup command. Run `npm run build` for the type check and production build.
+Use Node.js 22.12+ and npm. Run `npm ci` and `npm run dev` here, then open `http://localhost:5173`. Vite proxies API requests to the backend on port 8080. See the [root README](../README.md) for the backend startup command. Run `npm test` for scheduling state tests and `npm run build` for type-checking and the production build.
 
 ## Architecture
 

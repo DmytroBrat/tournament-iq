@@ -1,3 +1,13 @@
+---
+id: 855146f1
+type: Architecture Review
+title: TQ-001 architecture review
+description: Record the verified preview, validation, lock and save boundaries.
+tags: [architecture, review, scheduling]
+generated: { by: process:dev-test, at: 2026-11-29T11:23:06Z }
+updated: { by: process:dev-document, at: 2026-11-29T11:52:36Z }
+---
+
 # TQ-001 architecture review
 
 The Web calls the scheduling REST adapter in the API. Preview generates and independently validates an in-memory proposal. Save reuses the validator after locking the tournament and reloading its current registrations and match state. Generated saves, manual matches, and registrations serialize on that PostgreSQL row. The three Compose services and existing Flyway schema support both flows.

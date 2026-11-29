@@ -5,7 +5,7 @@ title: TournamentIQ local sizing
 description: Quantify the seeded workspace baseline and generated-scheduling planning bounds for the local demo.
 tags: [hld, sizing, demo]
 generated: { by: artisyn-harness/4.2, at: 2026-11-26T15:57:16Z }
-updated: { by: process:design-publish, at: 2026-11-28T07:08:24Z }
+updated: { by: process:dev-document, at: 2026-11-29T13:31:03Z }
 ---
 
 # TournamentIQ local sizing
@@ -31,17 +31,31 @@ The sizing scope covers one opening of the seeded Riverside Cup workspace and on
 | Seeded schedule response | 8 match items | Riverside Cup demo, before user-added records |
 | Generated tournament size | 2–12 registered teams | [TQ-001 requirements](<../../../requirements/TQ-001.md>) |
 | Generated fixture count | `N × (N − 1) / 2`, or 1–66 matches | Derived from the confirmed team bound |
-| Generated request pattern | 1 read-only preview plus 0 or 1 explicit save | [Approved scheduling architecture](<../../Stories/design/[TQ-001] Constraint-Based Round-Robin Schedule Generation/solution/Architecture.md>) |
+| Generated request pattern | 1 read-only preview plus 0 or 1 explicit save | [Approved scheduling architecture](<../../Stories/design/approved/[TQ-001] Constraint-Based Round-Robin Schedule Generation/solution/Architecture.md>) |
 | Generated persistence | Preview inserts 0 rows; save inserts 1–66 match rows in 1 transaction | Approved scheduling architecture |
 | Built JS and CSS | 241,897 + 19,104 = 261,001 bytes | Local Vite build artifacts, before transfer compression and excluding fonts, the HTML and stadium image |
 | Built HTML and stadium image | 553 + 50,970 bytes | Local Vite build artifacts. Together with JS and CSS, these assets total 312,524 bytes before transfer compression and excluding fonts |
 
 Artifact sizes were measured on 2026-11-27 after `npm run build` in `frontend/`, using `wc -c frontend/dist/index.html frontend/dist/stadium.webp frontend/dist/assets/*.js frontend/dist/assets/*.css`.
 
+The 2026-11-29 production build measured 251,600 bytes of JavaScript, 19,887 bytes of CSS, 553 bytes of HTML, and a 50,970-byte stadium image. The total is 323,010 bytes before transfer compression, excluding fonts.
+
 Initial API demand is **1 list + 3 workspace reads = 4 GET requests per load**. A repeatable workload of N such loads produces 4 × N GET requests; switching adds 3 × S for S selections. The grouped workspace reads can overlap. This counts requests rather than estimating throughput.
 
-## Generated-scheduling planning boundary
+## Generated-scheduling limits
 
-One organizer action runs one bounded deterministic placement search. The candidate-domain size is governed by the tournament date range, daily playing window, selected football fields and one-minute candidate grid. Before generator implementation, the calibration delivery unit fixes and versions the accepted domain caps, deterministic work budget, wall-clock safety deadline, tournament-lock timeout and benchmark pass threshold. Maximum-bound replay and concurrency scenarios provide the acceptance evidence.
+Each preview runs one bounded deterministic placement search. The versioned calibration fixes the search and lock limits. [Execution policy](../../../backend/src/main/java/com/artisyn/tournamentiq/schedule/domain/ScheduleExecutionPolicy.java) · [Production benchmark](../../../backend/src/test/java/com/artisyn/tournamentiq/schedule/domain/ProductionSchedulingCalibrationTest.java)
+
+| Limit | Configured value |
+| --- | ---: |
+| Inclusive date span | 14 days |
+| Daily playing window | 960 minutes |
+| Selected football fields | 8 |
+| Aggregate candidate count | 1,000,000 |
+| Deterministic candidate attempts | 2,000,000 |
+| Elapsed-time safety deadline | 5 seconds |
+| Tournament row lock wait | 2 seconds |
+
+The production benchmark replays the maximum-team case inside the five-second threshold. PostgreSQL tests exercise lock timeout and deadlock recovery. These are local acceptance checks.
 
 The list and match-schedule requests have no pagination parameters in the baseline API. Their response volume follows the number of returned records. The local baseline sets no concurrency or latency target. Validate service time and saturation under a confirmed workload before using these counts for a capacity decision.

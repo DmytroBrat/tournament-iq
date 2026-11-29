@@ -5,7 +5,7 @@ title: API
 description: Explain how the Spring Boot API owns tournament registration, manual scheduling and generated scheduling.
 tags: [hld, api, tournament, schedule]
 generated: { by: artisyn-harness/4.2, at: 2026-11-26T15:56:31Z }
-updated: { by: process:design-publish, at: 2026-11-28T07:08:39Z }
+updated: { by: process:dev-document, at: 2026-11-29T13:31:03Z }
 ---
 
 # API
@@ -27,15 +27,18 @@ The API is the business boundary for tournament setup, registrations, manual mat
 
 ```mermaid
 flowchart TD
-  Submit["Web submits the tournament, teams, football field and times"] --> Check{"API validates the assignment and tournament scope"}
-  Check -->|"Valid"| Persist["API locks the tournament and writes the match"]
+  Submit["Web submits the tournament, teams, football field and times"] --> Input{"API validates the match assignment"}
+  Input -->|"Valid assignment"| Lock["API locks the tournament row"]
+  Input -->|"Invalid assignment"| Bad["Web receives HTTP 400 with Problem Details"]
+  Lock -->|"Tournament is absent"| Missing["Web receives HTTP 404 with Problem Details"]
+  Lock -->|"Lock acquired"| Check{"API checks scoped teams and football field"}
+  Check -->|"Valid scope"| Persist["API writes the match"]
   Persist --> Created["Web receives HTTP 201 and the saved match"]
-  Check -->|"Invalid assignment"| Bad["Web receives HTTP 400 with Problem Details"]
-  Check -->|"Tournament is absent"| Missing["Web receives HTTP 404 with Problem Details"]
+  Check -->|"Invalid scope"| Bad
   classDef context fill:#e2e8f0,stroke:#475569,color:#0f172a
   classDef required fill:#dbeafe,stroke:#1d4ed8,color:#172554
   class Submit,Created,Bad,Missing context
-  class Check,Persist required
+  class Input,Lock,Check,Persist required
 ```
 
 The manual endpoint retains its request, response and validation rules. The API additionally locks the tournament row before it reads scoped teams and football fields or writes the match. A schedule request reads stored matches in chronological order. [Manual Scheduling LLD](<../../../System Architecture (LLD)/API/Manual Scheduling.md>)

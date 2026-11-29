@@ -5,7 +5,7 @@ title: Tournament Store
 description: Explain the PostgreSQL schema, schedule index and profile-controlled demo data.
 tags: [postgresql, flyway, tournament, lld]
 generated: { by: artisyn-harness/4.2, at: 2026-11-26T15:55:52Z }
-updated: { by: artisyn-harness/4.2, at: 2026-11-26T16:00:28Z }
+updated: { by: process:dev-document, at: 2026-11-29T13:31:03Z }
 ---
 
 # Tournament Store
@@ -32,7 +32,7 @@ flowchart LR
     classDef required fill:#dbeafe,stroke:#1d4ed8,color:#172554
 ```
 
-Tournament Store persists tournament setup, team and football field registrations, and manually assigned matches. The Spring Boot API owns application transactions. PostgreSQL enforces the storage constraints on each write. [PostgreSQL overview](00%20Overview.md) · [Versioned schema](../../../backend/src/main/resources/db/migration/V1__create_tournament_schema.sql)
+Tournament Store persists tournaments, team and football field registrations, and manual and generated matches. The Spring Boot API owns application transactions. PostgreSQL enforces the storage constraints on each write. [PostgreSQL overview](00%20Overview.md) · [Versioned schema](../../../backend/src/main/resources/db/migration/V1__create_tournament_schema.sql)
 
 ## Schema and query contract
 
@@ -44,6 +44,12 @@ Tournament Store persists tournament setup, team and football field registration
 | `matches_schedule_idx` | Indexes `(tournament_id, starts_at, id)`. The match schedule query filters by tournament UUID and sorts by stored start time at microsecond precision, then by match UUID. |
 
 [Versioned schema](../../../backend/src/main/resources/db/migration/V1__create_tournament_schema.sql#L1) · [Schedule query](../../../backend/src/main/java/com/artisyn/tournamentiq/match/persistence/MatchRepository.java#L11) · [Timestamp precision](../../../backend/src/main/java/com/artisyn/tournamentiq/match/domain/MatchAssignment.java#L19) · [Manual Scheduling](../API/Manual%20Scheduling.md)
+
+## Generated save and write locking
+
+Generated save, manual match creation, and team and football field registration acquire a pessimistic write lock on the same tournament row before reading or writing scoped data. The API sets PostgreSQL's transaction-local `lock_timeout` from `tournament.lock.wait-timeout`, which defaults to two seconds. PostgreSQL releases the lock at transaction end. [TournamentLockService](../../../backend/src/main/java/com/artisyn/tournamentiq/tournament/application/TournamentLockService.java) · [Configuration](../../../backend/src/main/resources/application.yml)
+
+Generated save writes all matches to the existing `matches` table in one transaction. The API normalizes proposal instants to microseconds before saving. A failure during insert or commit rolls back the complete batch. [Generated Scheduling](<../API/Generated Scheduling.md>) · [PostgreSQL integration tests](../../../backend/src/test/java/com/artisyn/tournamentiq/schedule/api/GeneratedScheduleApiIntegrationTest.java)
 
 ## Initialize schema and demo data
 
