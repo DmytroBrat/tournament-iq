@@ -50,6 +50,11 @@ public class MatchService {
         FieldEntity field = fields.findByTournamentIdAndId(tournamentId, assignment.fieldId())
                 .orElseThrow(() -> new InvalidMatchException("fieldId", "Choose a field in this tournament."));
 
+        if (matches.hasTeamOverlap(tournamentId, List.of(home.getId(), away.getId()),
+                assignment.startsAt(), assignment.endsAt())) {
+            throw new InvalidMatchException("startsAt", "One of the selected teams already has a match during this time.");
+        }
+
         MatchEntity match = new MatchEntity(tournamentId, home, away, field, assignment.startsAt(), assignment.endsAt());
         return ScheduledMatch.from(matches.save(match));
     }
